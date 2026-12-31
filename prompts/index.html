@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oda | Una nerd de IA</title>
+<meta name="description" content="Prompts de productividad, skills y apps de IA listos para copiar, en español e inglés. Por Oda.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* IDEA Oda's scrapbook: a chocolate cover with paper-tape titles and sticker cutouts, pastel folder tabs, notes taped to cream grid paper
+   COLOUR from the brand guide: cream #F6E9D9, butter #F7E7A1, pink #F4B8CC, lilac #CDB9EE, sage #BFD3B0, caramel #D79A6B, buttercream #F3E0B5, brown #5A3A28 (main), cocoa text #3A2A22
+   One colour per tab (--v). Brown is for the cover and for everything you press.
+   TYPE DynaPuff titles, Caveat small notes, Nunito for reading (Instrument Serif, Anton and Inter only in the skill's font samples) */
+:root{color-scheme:light;--cream:#f6e9d9;--butter:#f7e7a1;--pink:#f4b8cc;--lilac:#cdb9ee;--sage:#bfd3b0;--caramel:#d79a6b;--sand:#e7d7bd;--bc:#f3e0b5;--brown:#5a3a28;--deep:#3a2a22;
+--bg:var(--cream);--card:#fffbf5;--line:#e7d7bd;--ink:#3a2a22;--mute:#65493a;--oncream:#3a2a22;--green:#3f6b4b;--btn:#5a3a28;--btnink:#fff6ea;--v:var(--pink);
+--puff:DynaPuff,"Arial Rounded MT Bold","Comic Sans MS",cursive;--hand:Caveat,"Bradley Hand","Segoe Print",cursive;--read:Nunito,"Avenir Next",system-ui,sans-serif;}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(rgb(255 255 255/.55) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgb(255 255 255/.55) 1px,transparent 1px) 0 0/28px 28px,var(--bg);color:var(--ink);font:500 17px/1.55 var(--read);overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+h1,h2,h3{font-family:var(--puff);font-weight:700;line-height:1.15;text-wrap:balance;margin:0}
+b,strong{font-weight:800}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#sky i{position:absolute;display:block;clip-path:polygon(50% 0,63% 34%,98% 36%,70% 58%,80% 94%,50% 73%,20% 94%,30% 58%,2% 36%,37% 34%);animation:twinkle var(--d,3s) ease-in-out var(--w,0s) infinite}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.1) rotate(14deg)}}
+
+/* paper tape behind titles */
+.top h1,.arth h2,.locked h2,.contact h2,.lhead h2,.s27>h2,.sec h2,.h2b{display:inline;line-height:1.5;padding:.08em .32em .12em;background:var(--tape,var(--card));color:var(--ink);-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:3px}
+
+/* cover */
+.cover{background:linear-gradient(rgb(255 246 234/.07) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgb(255 246 234/.07) 1px,transparent 1px) 0 0/28px 28px,var(--brown);color:var(--btnink)}
+.cover :focus-visible{outline-color:var(--butter)}
+.top{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:12px 40px;align-items:center;padding-block:28px 36px}
+.top .txt{grid-row:1/3}
+.top .ttl{max-width:12.5em;font-size:clamp(35px,5.6vw,68px);transform:rotate(-1.5deg);transform-origin:0 50%}
+.top h1{--tape:var(--butter);font-size:1em}
+.top p{margin:22px 0 0;max-width:50ch;font-size:19px;color:#fbeedd}
+.art{position:relative;height:270px;pointer-events:none}
+.art img{position:absolute;height:auto;filter:drop-shadow(0 8px 10px rgb(30 15 8/.35))}
+.art .a1{width:290px;right:52px;top:2px;transform:rotate(-5deg)}
+.art .a2{width:210px;left:0;bottom:-6px;transform:rotate(7deg)}
+.art svg{position:absolute}
+.art .s1{width:44px;right:4px;top:26px;transform:rotate(12deg)}.art .s2{width:34px;left:44px;top:34px;transform:rotate(-10deg)}.art .s3{width:28px;right:20px;bottom:26px;transform:rotate(8deg)}
+.seg{justify-self:end;display:inline-flex;background:rgb(30 15 8/.35);border-radius:999px;padding:5px}
+.seg button{border:0;background:none;padding:8px 18px;border-radius:999px;min-height:44px;color:#fbeedd;font-weight:700;font-size:16px}
+.seg button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+
+/* folder tabs */
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:flex-end;padding-top:8px}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;gap:8px;padding:10px 18px;min-height:50px;color:var(--ink);background:var(--t);text-decoration:none;font:700 17px/1.2 var(--puff);border-radius:16px 16px 0 0;box-shadow:inset 0 -6px 6px -6px rgb(58 42 34/.35)}
+.tabs a[data-tab=prompts]{--t:var(--pink)}.tabs a[data-tab=skills]{--t:var(--butter)}.tabs a[data-tab=apps]{--t:var(--lilac)}.tabs a[data-tab=aprende]{--t:var(--sage)}.tabs a[data-tab=conectores]{--t:var(--caramel)}.tabs a[data-tab=contacto]{--t:var(--sand)}
+.tabs a:hover{text-decoration:underline;text-underline-offset:4px}
+.tabs a:focus-visible{outline-offset:-5px;outline-color:var(--brown)}
+.tabs a[aria-current=page]{background:var(--cream);box-shadow:none;min-height:58px}
+.soon{font:700 14px/1.3 var(--read);color:var(--ink);background:var(--card);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.tabs a[aria-current=page] .soon{background:var(--t)}
+.lock{width:14px;height:14px;flex:none}
+
+main{padding-block:32px 72px}
+.view[hidden]{display:none}
+#v-skills{--v:var(--butter)}#v-apps{--v:var(--lilac)}#v-aprende{--v:var(--sage)}#v-conectores{--v:var(--caramel)}#v-contacto{--v:var(--pink)}
+
+/* prompt map + chat */
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;background:var(--pink);border-radius:32px;padding:20px}
+.fig{position:relative;min-height:500px;border-radius:20px;overflow:hidden;background:radial-gradient(#dcc7ab 1.2px,transparent 1.6px) 0 0/22px 22px,var(--card)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.place{position:absolute;left:14px;top:8px;font:700 22px/1.3 var(--hand);color:var(--ink);background:var(--card);border-radius:999px;padding:2px 10px;pointer-events:none}
+.live{position:absolute;right:14px;top:10px;font-size:14px;color:var(--green);font-weight:800;display:flex;align-items:center;gap:7px;background:var(--card);border-radius:999px;padding:4px 10px;pointer-events:none}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--green)}
+.kg-e{stroke:var(--ec,#c9b295);stroke-width:2.5;opacity:.9;transition:opacity .2s}
+.kg-e.hi{opacity:1;stroke-width:4}
+.kg-n{cursor:grab;touch-action:none;transition:opacity .2s}
+.kg-n:focus{outline:none}
+.kg-n text{font:700 14px var(--read);dominant-baseline:central;fill:var(--ink)}
+.kg-n.p rect{fill:color-mix(in srgb,var(--c) 38%,#fff);stroke:var(--c);stroke-width:2}
+.kg-n.p.sel rect{fill:var(--c);stroke:var(--brown);stroke-width:3}
+.kg-n.hub rect{fill:var(--brown)}.kg-n.hub text{fill:var(--btnink);font:700 16px var(--puff)}
+.kg-n.cat rect{fill:var(--c);stroke:color-mix(in srgb,var(--c) 72%,var(--brown));stroke-width:1.5}.kg-n.cat text{font-weight:800}
+.kg-n.tool rect{fill:#fff;stroke:var(--c);stroke-width:2.5}
+.kg-n.lock rect{fill:var(--card);stroke:var(--brown);stroke-width:1.5;stroke-dasharray:4 3}
+.kg-n.lock.open rect{stroke-dasharray:none}
+.kg-n:focus-visible rect{stroke:var(--brown);stroke-width:4}
+.kg-n.dim,.kg-e.dim{opacity:.18}
+.chat{background:var(--card);border-radius:20px;display:flex;flex-direction:column;overflow:hidden}
+.who{display:flex;gap:14px;align-items:center;padding:18px}
+.av{width:54px;height:54px;border-radius:50%;background:var(--lilac);display:grid;place-items:center;font:700 24px/1 var(--puff);flex:none}
+.who b{display:block;font:700 21px/1.2 var(--puff)}.who small{color:var(--mute);font-size:15px}
+.pin{background:var(--butter);padding:14px 18px;font-size:16px}
+.msgs{padding:18px;display:grid;gap:12px;flex:1;align-content:start}
+.me{justify-self:end;background:var(--cream);border-radius:20px 20px 6px 20px;padding:14px 18px;font-size:16px;max-width:94%}
+.chip{justify-self:center;font:700 21px/1.2 var(--hand);color:var(--mute);text-align:center}
+.bar{padding:14px 18px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+.bar span{color:var(--mute);font-size:16px}
+.copy,.send{border:0;background:var(--btn);color:var(--btnink);border-radius:16px;padding:11px 20px;min-height:48px;font:700 17px/1.2 var(--puff);white-space:nowrap;display:inline-flex;gap:8px;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 5px 0 #2c1a11;transition:transform .08s,box-shadow .08s}
+.copy:hover,.send:hover{background:#6b4631}
+.copy:active,.send:active{transform:translateY(4px);box-shadow:0 1px 0 #2c1a11}
+.copy.ok{background:var(--green);box-shadow:0 5px 0 #28472f}
+
+/* sticky notes */
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
+.how div{background:var(--butter);padding:20px 18px 22px;border-radius:3px 3px 26px 3px;box-shadow:0 6px 12px -6px rgb(58 42 34/.35);transform:rotate(-1deg)}
+.how div:nth-child(2){background:var(--pink);transform:rotate(.8deg)}.how div:nth-child(3){background:var(--lilac);transform:rotate(-.6deg)}.how div:nth-child(4){background:var(--sage);transform:rotate(1deg)}
+.how b{display:block;margin-bottom:6px;font:700 19px/1.25 var(--puff)}.how p{margin:0;font-size:16px;line-height:1.45}
+
+/* cards taped to the page */
+.list{margin-top:60px}
+.lhead{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;margin-bottom:34px}
+.lhead h2{--tape:var(--pink);font-size:clamp(30px,4vw,42px)}
+.lhead p{margin:12px 0 0;color:var(--mute)}
+.search{min-height:50px;width:min(100%,340px);border:2px solid var(--brown);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 20px;font:600 17px var(--read)}
+.search::placeholder,.dmf input::placeholder{color:var(--mute);opacity:1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 24px}
+.card{--k:var(--pink);position:relative;background:var(--card);border-radius:18px;padding:32px 24px 24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 18px -10px rgb(58 42 34/.4)}
+.card::before{content:"";position:absolute;top:-11px;left:28px;width:96px;height:24px;background:var(--k);transform:rotate(-3deg);border-radius:2px}
+.card:nth-of-type(4n+2){--k:var(--butter)}.card:nth-of-type(4n+3){--k:var(--lilac)}.card:nth-of-type(4n){--k:var(--sage)}
+.card:nth-of-type(even)::before{left:auto;right:34px;transform:rotate(3deg)}
+.card h3{font-size:25px}
+.card .why{margin:0}
+.meta,.works{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;font-weight:700}
+.meta span{background:var(--cream);border-radius:999px;padding:4px 12px}
+.meta span.star{background:var(--k)}
+.works b{margin-right:2px}
+.works span{border:1.5px solid var(--sand);border-radius:999px;padding:3px 11px}
+.sec{grid-column:1/-1;margin:22px 0 0}.sec h2{--tape:var(--v);font-size:clamp(26px,3.4vw,34px)}.sec p{margin:12px 0 0;color:var(--mute)}
+.sec .stag{display:table;font:700 23px/1.2 var(--hand);color:var(--brown);margin:0 0 8px 4px}
+.pnote{margin:0;font-size:15px;background:var(--cream);border-radius:12px;padding:12px 14px}
+.card details{border-top:2px dashed var(--sand);padding-top:8px}
+.card summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:800;list-style:none}
+.card summary::-webkit-details-marker{display:none}
+.card summary::before{content:"";width:10px;height:10px;border:solid var(--brown);border-width:0 3px 3px 0;transform:rotate(-45deg);flex:none;margin-left:2px}
+.card details[open] summary::before{transform:rotate(45deg)}
+.card pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px/1.6 var(--read);background:var(--cream);border-radius:14px;padding:16px;margin:8px 0 0;max-height:360px;overflow:auto}
+.card .copy{align-self:flex-start;margin-top:auto;margin-bottom:5px}
+.empty{color:var(--mute);padding:24px 0}
+
+/* section covers: one colour and one sticker per tab */
+.arth{position:relative;background:var(--v);border-radius:32px;padding:clamp(24px,4vw,48px);min-height:230px;display:flow-root}
+.arth.pic{padding-right:min(38%,420px)}
+.arth h2,.locked h2,.contact h2{font-size:clamp(33px,4.8vw,54px)}
+.arth p{margin:20px 0 0;max-width:58ch;font-size:19px}
+.stk{position:absolute;right:clamp(12px,4vw,56px);top:-22px;width:min(28%,300px);height:auto;transform:rotate(4deg);filter:drop-shadow(0 8px 10px rgb(58 42 34/.3));pointer-events:none}
+.skgrid{margin-top:44px}
+.skill{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(20px,3vw,44px);padding:clamp(32px,3.4vw,40px) clamp(20px,3vw,36px) clamp(18px,3vw,28px)}
+.skl{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.skill h3{font-size:clamp(27px,3.4vw,36px)}
+.skill details{grid-column:1/-1}
+.skopts{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center;margin:0}
+.skopt{position:relative;display:grid;place-items:center;text-align:center;min-height:140px;border-radius:16px;padding:30px 10px 14px;font-size:26px;line-height:1.05}
+.skopt b{position:absolute;left:10px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--card);color:var(--ink);font:800 15px/28px var(--read)}
+.skopts figcaption,.appshot figcaption{grid-column:1/-1;font:700 23px/1.2 var(--hand);color:var(--mute);text-align:center}
+.h2w{margin-top:56px;font-size:clamp(26px,3.4vw,34px)}.h2b{--tape:var(--lilac);font-size:1em}
+.s27{margin-top:60px}.s27>h2{--tape:var(--butter);font-size:clamp(32px,4.8vw,48px)}.s27p{margin:16px 0;font-size:19px}.s27n{background:var(--card);font-size:16px;padding:16px 18px;max-width:80ch}
+.lv{margin-top:40px}.lvh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:16px}.lvh h3{font-size:23px;border-radius:3px;padding:6px 16px 8px;transform:rotate(-1.5deg)}.lvh p{margin:0}
+.g27{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.k27{background:var(--card);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 18px -12px rgb(58 42 34/.4)}
+.k27 h4{margin:0;font:700 20px/1.25 var(--puff);overflow-wrap:anywhere}.k27 p{margin:0;font-size:16px}.k27 .kw{font-size:15px;color:var(--mute);overflow-wrap:anywhere}
+.k27 code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--cream);border-radius:10px;padding:10px 12px}
+.k27 div{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:auto;padding-bottom:5px}.k27 .copy{font-size:16px}.k27 a{color:var(--ink);font-weight:800;font-size:16px;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.sksoon{margin-top:44px}.sksoon .items{margin-top:12px}.sksoon>b{font:700 22px/1.2 var(--puff)}
+.items{display:grid;gap:12px}
+.item{display:flex;justify-content:space-between;gap:14px;align-items:center;border:2px dashed #b99677;border-radius:16px;padding:14px 18px;background:color-mix(in srgb,var(--card) 60%,transparent)}
+.item b{font-weight:700}.item .soon{background:var(--v)}
+.locked{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center;background:var(--v);border-radius:32px;padding:clamp(24px,5vw,56px)}
+.locked p{font-size:19px;max-width:46ch;margin:20px 0}
+.locked .item{background:var(--card);border-color:var(--card)}.locked .item .soon{background:var(--cream)}
+.locked .stk{position:static;display:block;width:min(100%,260px);margin:0 0 20px;transform:rotate(-4deg)}
+.bigsoon{display:inline-flex;gap:8px;align-items:center;background:var(--brown);color:var(--btnink);border-radius:999px;padding:8px 18px;font-weight:800;margin-bottom:16px}
+
+/* learn */
+.pick{margin-top:24px}.pick>b{display:block;margin-bottom:12px}
+#who{display:flex;flex-wrap:wrap;gap:10px}
+#who button{border:2px solid var(--brown);background:var(--card);border-radius:999px;padding:9px 18px;min-height:46px;font-weight:700}
+#who button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+#tips{list-style:none;margin:44px 0 0;padding:0}
+.tip p{margin:0}
+.tiph{display:flex;gap:14px;align-items:center}
+.num{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--k);font:700 22px/1 var(--puff)}
+.lab{display:block;font-size:15px;margin-bottom:4px}
+.where{font-size:15px;color:var(--mute);overflow-wrap:anywhere}
+.ex{background:var(--cream);border-radius:14px;padding:14px 16px;display:grid;gap:4px;align-content:start}
+.src{margin:32px 0 0;font-size:15px;color:var(--mute);max-width:80ch}.src a{color:var(--ink)}
+.next{margin-top:32px}
+
+/* apps */
+.appshot{margin:0;align-self:center}
+.appshot img{display:block;width:100%;height:auto;border-radius:14px;border:6px solid #fff;box-shadow:0 8px 20px -8px rgb(58 42 34/.45)}
+.appshot figcaption{margin-top:12px}
+.appshot.tall img{width:min(100%,290px);margin-inline:auto;transform:rotate(2deg)}
+.repo{margin:0}.repo a{color:var(--ink);font-weight:800;text-underline-offset:4px;overflow-wrap:anywhere}
+
+/* contact */
+.contact{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);align-items:center;background:var(--v);border-radius:32px;padding:clamp(20px,5vw,56px)}
+.contact h2{font-size:clamp(31px,3.7vw,46px)}
+.contact p{font-size:19px;max-width:40ch}
+.contact .stk{position:static;display:block;width:min(80%,300px);margin:0 0 24px;transform:rotate(-5deg)}
+.handle{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--ink);text-decoration:none;background:var(--card);border-radius:999px;padding:10px 20px;min-height:48px}
+.handle:hover{text-decoration:underline}
+.dm{background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 12px 24px -12px rgb(58 42 34/.45);display:flex;flex-direction:column}
+.dmh{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--brown);color:var(--btnink)}
+.ring{width:48px;height:48px;border-radius:50%;padding:3px;background:conic-gradient(var(--butter),var(--caramel),var(--pink),var(--lilac),var(--sage),var(--butter));flex:none}
+.ring span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--cream);color:var(--ink);font:800 21px/1 var(--read)}
+.dmh b{display:block;font-size:17px}.dmh small{font-size:14px}
+.contact .dm .note{max-width:none}
+.dmb{padding:18px;display:grid;gap:8px;min-height:220px;align-content:end}
+.in,.out{padding:10px 16px;max-width:85%;font-size:16px;overflow-wrap:anywhere}
+.in{justify-self:start;background:color-mix(in srgb,var(--lilac) 55%,#fff);border-radius:20px 20px 20px 6px}
+.out{justify-self:end;background:var(--butter);border-radius:20px 20px 6px 20px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 14px}
+.quick button{border:2px solid var(--sand);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px;font-weight:700}
+.quick button[aria-pressed=true]{background:var(--pink);border-color:var(--brown)}
+.dmf{display:flex;gap:10px;align-items:center;padding:8px 14px 18px}
+.dmf input{flex:1;font:600 16px var(--read);color:var(--ink);background:var(--cream);border:2px solid transparent;border-radius:999px;padding:12px 16px;min-height:48px}
+.send{flex:none}
+.contact .note{font-size:14px;color:var(--mute);padding:0 18px 16px;margin:0;min-height:18px}
+
+footer{background:linear-gradient(rgb(255 246 234/.07) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgb(255 246 234/.07) 1px,transparent 1px) 0 0/28px 28px,var(--brown);color:#fbeedd;padding-block:30px;font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+footer a{color:var(--butter);font-weight:800;text-underline-offset:4px}
+footer :focus-visible{outline-color:var(--butter)}
+
+.g27.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:960px){.g27{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+.hero{grid-template-columns:minmax(0,1fr);padding:12px;border-radius:24px}.how{grid-template-columns:repeat(2,minmax(0,1fr))}
+.top{grid-template-columns:minmax(0,1fr) 130px;gap:14px 12px;padding-block:18px 24px}
+.top .txt{grid-column:1/-1;grid-row:2}.seg{grid-column:1;grid-row:1;justify-self:start}
+.art{grid-column:2;grid-row:1;height:92px}.art .a1{width:112px;right:0;top:-2px}.art .a2,.art .s2,.art .s3{display:none}.art .s1{width:26px;right:auto;left:-10px;top:4px}
+.top p{margin-top:16px;font-size:17px}}
+@media (max-width:760px){.grid,.skill,.locked,.contact{grid-template-columns:minmax(0,1fr)}.arth,.locked,.contact{border-radius:24px}
+.arth.pic{padding-right:clamp(24px,4vw,48px)}.arth .stk{position:static;display:block;width:170px;margin:-44px 0 14px auto}.arth p,.locked p,.contact p,.s27p{font-size:17px}.arth{margin-top:20px}
+.locked .stk,.contact .stk{width:190px;margin-bottom:16px}.send span{display:none}}
+@media (max-width:620px){.g27,.g27.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.how{grid-template-columns:minmax(0,1fr);gap:14px}.fig{min-height:560px}.kg-n text{font-size:12px}.kg-n.hub text{font-size:14px}.place{font-size:17px;padding-inline:2px;left:10px}.live{font-size:13px;padding-inline:4px;right:8px}.card{padding-inline:20px}}
+</style>
+</head>
+<body>
+
+<div class="cover">
+<header class="wrap top">
+  <div class="txt">
+    <div class="ttl"><h1 data-es="Mis prompts de productividad" data-en="My productivity prompts">Mis prompts de productividad</h1></div>
+    <p data-es="Prompts probados para delegarle a Claude el trabajo repetitivo. Elige uno, cópialo con un clic y pégalo en un chat nuevo." data-en="Tested prompts that hand Claude the repetitive work. Pick one, copy it in one click and paste it into a new chat.">Prompts probados para delegarle a Claude el trabajo repetitivo. Elige uno, cópialo con un clic y pégalo en un chat nuevo.</p>
+  </div>
+  <div class="seg" role="group" aria-label="Idioma / Language">
+    <button id="lang-es" aria-pressed="true">Español</button>
+    <button id="lang-en" aria-pressed="false">English</button>
+  </div>
+  <div class="art" aria-hidden="true"><img class="a1" src="obj-bubble.webp" width="468" height="407" alt=""><img class="a2" src="obj-glasses.webp" width="468" height="189" alt=""><svg class="s1" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z" fill="#F7E7A1" stroke="#F7E7A1" stroke-width="2" stroke-linejoin="round"/></svg><svg class="s2" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z" fill="#CDB9EE" stroke="#CDB9EE" stroke-width="2" stroke-linejoin="round"/></svg><svg class="s3" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z" fill="#F4B8CC" stroke="#F4B8CC" stroke-width="2" stroke-linejoin="round"/></svg></div>
+</header>
+<nav class="tabs" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#prompts" data-tab="prompts" aria-current="page">Prompts</a>
+    <a href="#skills" data-tab="skills">Skills <span class="soon" data-es="nuevo" data-en="new">nuevo</span></a>
+    <a href="#apps" data-tab="apps">Apps <span class="soon" data-es="nuevo" data-en="new">nuevo</span></a>
+    <a href="#aprende" data-tab="aprende"><span data-es="Aprende" data-en="Learn">Aprende</span><span class="soon" data-es="nuevo" data-en="new">nuevo</span></a>
+    <a href="#conectores" data-tab="conectores"><span data-es="Conectores" data-en="Connectors">Conectores</span> <svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="soon" data-es="muy pronto" data-en="coming soon">muy pronto</span></a>
+    <a href="#contacto" data-tab="contacto"><span data-es="Contacto" data-en="Contact">Contacto</span></a>
+  </div>
+</nav>
+</div>
+
+<main class="wrap">
+<section class="view" id="v-prompts">
+  <div class="hero">
+    <div class="fig" id="kg">
+      <svg id="kgs" role="group" aria-label="Mapa de prompts"></svg>
+      <div class="place" data-es="Mapa de prompts · arrastra y toca" data-en="Prompt map · drag and tap">Mapa de prompts · arrastra y toca</div>
+      <div class="live"><i></i><span data-es="Interactivo" data-en="Interactive">Interactivo</span></div>
+    </div>
+    <div class="chat" id="kchat">
+      <div class="who"><div class="av" id="k-av">L</div><div><b id="k-title">Limpia mi bandeja</b><small id="k-sub">Gmail conectado · Hoja de Claude · 20 min</small></div></div>
+      <div class="pin" id="k-pin">Probado en una bandeja real: 2600 sin leer → 12, sin borrar nada sin permiso.</div>
+      <div class="msgs">
+        <div class="me" id="k-me">Ayúdame a llegar a "cero sin leer" en mi Gmail…</div>
+        <div class="chip" id="k-chip">Toca otro nodo del mapa para cambiar de prompt</div>
+      </div>
+      <div class="bar"><span data-es="Pégalo en un chat nuevo" data-en="Paste it into a new chat">Pégalo en un chat nuevo</span><button class="copy" id="k-copy" data-copy="inbox" data-es="Copiar prompt" data-en="Copy prompt">Copiar prompt</button></div>
+    </div>
+  </div>
+  <div class="how">
+    <div><b data-es="Copia con un clic" data-en="Copy in one click">Copia con un clic</b><p data-es="Cada tarjeta tiene su botón. Puedes abrirla antes para leer el prompt completo." data-en="Every card has its button. Open it first to read the full prompt.">Cada tarjeta tiene su botón. Puedes abrirla antes para leer el prompt completo.</p></div>
+    <div><b data-es="Pega en Claude" data-en="Paste into Claude">Pega en Claude</b><p data-es="Usa un chat nuevo. Si el prompt usa Gmail o tu calendario, conecta esa app primero." data-en="Use a new chat. If the prompt uses Gmail or your calendar, connect that app first.">Usa un chat nuevo. Si el prompt usa Gmail o tu calendario, conecta esa app primero.</p></div>
+    <div><b data-es="Cambia lo de [corchetes]" data-en="Edit the [brackets]">Cambia lo de [corchetes]</b><p data-es="Ahí va tu lista, tu proyecto o tu correo. Lo demás funciona tal cual." data-en="That is where your list, project or email goes. The rest works as is.">Ahí va tu lista, tu proyecto o tu correo. Lo demás funciona tal cual.</p></div>
+    <div><b data-es="Tú apruebas" data-en="You approve">Tú apruebas</b><p data-es="Ningún prompt envía, borra ni agenda nada sin tu OK." data-en="No prompt sends, deletes or schedules anything without your OK.">Ningún prompt envía, borra ni agenda nada sin tu OK.</p></div>
+  </div>
+
+
+<section class="list">
+  <div class="lhead">
+    <div><h2 data-es="Todos los prompts" data-en="All prompts">Todos los prompts</h2><p id="count"></p></div>
+    <input class="search" id="q" type="search" placeholder="Buscar prompt…" aria-label="Buscar">
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden data-es="Ningún prompt coincide con tu búsqueda." data-en="No prompt matches your search.">Ningún prompt coincide con tu búsqueda.</p>
+</section>
+</section>
+
+<section class="view" id="v-skills" hidden>
+  <div class="arth pic"><img class="stk" src="obj-toolbox.webp" width="468" height="385" alt="">
+    <h2>Skills</h2>
+    <p data-es="Instrucciones guardadas que Claude usa solo, sin pegarle el prompt cada vez." data-en="Saved instructions Claude uses on its own, without pasting the prompt every time.">Instrucciones guardadas que Claude usa solo, sin pegarle el prompt cada vez.</p>
+  </div>
+  <div class="grid skgrid">
+    <div class="sec"><h2 data-es="Skills para social media" data-en="Skills for social media">Skills para social media</h2></div>
+    <article class="card skill">
+      <div class="skl">
+        <h3 data-es="Crea la guía de estilo de tu marca" data-en="Create your brand style guide">Crea la guía de estilo de tu marca</h3>
+        <p class="why" data-es="Sabes qué te gusta cuando lo ves, pero no cómo explicarlo. Este skill te muestra opciones en imágenes, tú eliges y te escribe la guía para que todos tus videos se vean tuyos." data-en="You know what you like when you see it, but not how to explain it. This skill shows you options as pictures, you choose, and it writes the guide so all your videos look like yours.">Sabes qué te gusta cuando lo ves, pero no cómo explicarlo. Este skill te muestra opciones en imágenes, tú eliges y te escribe la guía para que todos tus videos se vean tuyos.</p>
+        <div class="meta"><span data-es="Reels y portadas" data-en="Reels and covers">Reels y portadas</span><span data-es="Carruseles" data-en="Carousels">Carruseles</span><span data-es="Marcas" data-en="Brands">Marcas</span></div>
+        <button class="copy" type="button" id="sk-copy" data-es="Copiar skill" data-en="Copy skill">Copiar skill</button>
+        <p class="pnote" data-es="Pégalo en un chat nuevo de Claude y pídele que lo guarde. Después solo di: «hazme una guía de estilo». En ChatGPT o Gemini, pégalo como un prompt." data-en="Paste it into a new Claude chat and ask it to save it. After that just say: “make me a style guide”. In ChatGPT or Gemini, paste it as a prompt.">Pégalo en un chat nuevo de Claude y pídele que lo guarde. Después solo di: «hazme una guía de estilo». En ChatGPT o Gemini, pégalo como un prompt.</p>
+      </div>
+      <figure class="skopts">
+        <div class="skopt" style="background:#f7e7a1;font-family:DynaPuff,'Comic Sans MS',cursive;font-weight:700"><b>A</b><span data-es="Tu título" data-en="Your title">Tu título</span></div>
+        <div class="skopt" style="background:#f4b8cc;font-family:'Instrument Serif',serif;font-size:34px"><b>B</b><span data-es="Tu título" data-en="Your title">Tu título</span></div>
+        <div class="skopt" style="background:#cdb9ee;font-family:Inter,sans-serif;font-weight:600"><b>C</b><span data-es="Tu título" data-en="Your title">Tu título</span></div>
+        <div class="skopt" style="background:#5a3a28;color:#f3e0b5;font-family:Anton,Impact,sans-serif;text-transform:uppercase"><b>D</b><span data-es="Tu título" data-en="Your title">Tu título</span></div>
+        <figcaption data-es="Tú solo respondes con una letra" data-en="You just answer with a letter">Tú solo respondes con una letra</figcaption>
+      </figure>
+      <details><summary data-es="Ver el skill completo" data-en="See the full skill">Ver el skill completo</summary><pre id="sk-pre"></pre></details>
+    </article>
+    <article class="card skill" id="skill-stories">
+      <div class="skl">
+        <h3 data-es="Diseña stories y destacadas" data-en="Design Stories and Highlights">Diseña stories y destacadas</h3>
+        <p class="why" data-es="Este skill salió de las destacadas que hice para mi Instagram. Le mandas una captura de tu perfil y tu página, eliges el color y te hace las portadas, las stories con encuesta y link, y un plan para subirlas." data-en="This skill comes from the Highlights I made for my Instagram. You send it a screenshot of your profile and your page, pick the color, and it makes the covers, the stories with polls and links, and a plan for posting them.">Este skill salió de las destacadas que hice para mi Instagram. Le mandas una captura de tu perfil y tu página, eliges el color y te hace las portadas, las stories con encuesta y link, y un plan para subirlas.</p>
+        <div class="meta"><span data-es="Portadas" data-en="Covers">Portadas</span><span data-es="Encuestas" data-en="Polls">Encuestas</span><span data-es="Plan para subirlas" data-en="Posting plan">Plan para subirlas</span></div>
+        <button class="copy" type="button" id="st-copy" style="margin-top:0" data-es="Copiar skill" data-en="Copy skill">Copiar skill</button>
+        <p class="pnote" data-es="Pégalo en un chat nuevo de Claude y pídele que lo guarde. Después solo di: «hazme mis destacadas». En ChatGPT o Gemini, pégalo como un prompt." data-en="Paste it into a new Claude chat and ask it to save it. After that just say: “make my Highlights”. In ChatGPT or Gemini, paste it as a prompt.">Pégalo en un chat nuevo de Claude y pídele que lo guarde. Después solo di: «hazme mis destacadas». En ChatGPT o Gemini, pégalo como un prompt.</p>
+        <p class="repo"><span data-es="¿Quieres también la plantilla que dibuja las stories? Está gratis en mi GitHub:" data-en="Want the template that draws the stories too? It’s free on my GitHub:">¿Quieres también la plantilla que dibuja las stories? Está gratis en mi GitHub:</span> <a href="https://github.com/odaiclet/skills/tree/main/content-creation/skills/stories-and-highlights" target="_blank" rel="noopener">github.com/odaiclet/skills</a></p>
+      </div>
+      <figure class="appshot">
+        <img src="skill-stories.jpg" width="1100" height="900" alt="Portadas de destacadas y stories de Oda · Oda's Highlight covers and stories">
+        <figcaption data-es="Así quedaron las mías" data-en="Here are mine">Así quedaron las mías</figcaption>
+      </figure>
+      <details><summary data-es="Ver el skill completo" data-en="See the full skill">Ver el skill completo</summary><pre id="st-pre"></pre></details>
+    </article>
+  </div>
+  <div class="h2w"><h2 class="h2b" data-es="Cómo funciona la guía de estilo" data-en="How the style guide works">Cómo funciona la guía de estilo</h2></div>
+  <div class="how">
+    <div><b data-es="Muestra tu look" data-en="Show your look">Muestra tu look</b><p data-es="Mandas una captura de tu perfil y las cuentas que te inspiran." data-en="You send a screenshot of your profile and the accounts that inspire you.">Mandas una captura de tu perfil y las cuentas que te inspiran.</p></div>
+    <div><b data-es="Mira tus opciones" data-en="See your options">Mira tus opciones</b><p data-es="Claude las dibuja sobre tu propia foto: letras, colores, portadas y subtítulos." data-en="Claude draws them on your own photo: fonts, colors, covers and subtitles.">Claude las dibuja sobre tu propia foto: letras, colores, portadas y subtítulos.</p></div>
+    <div><b data-es="Elige con letras" data-en="Pick with letters">Elige con letras</b><p data-es="Respondes algo como 1C 2A 3B. Si te gustan varias, se guardan todas." data-en="You answer something like 1C 2A 3B. If you like several, they're all saved.">Respondes algo como 1C 2A 3B. Si te gustan varias, se guardan todas.</p></div>
+    <div><b data-es="Recibe tu guía" data-en="Get your guide">Recibe tu guía</b><p data-es="Con tus fuentes, códigos de color, tamaños e imágenes de ejemplo." data-en="With your fonts, color codes, sizes and example pictures.">Con tus fuentes, códigos de color, tamaños e imágenes de ejemplo.</p></div>
+  </div>
+  <section class="s27" id="s-2027">
+    <h2 data-es="15 skills para tu 2027" data-en="15 skills for your 2027">15 skills para tu 2027</h2>
+    <p class="s27p" data-es="Las del carrusel de Instagram, con su link y cómo instalarlas. Empieza por una sola." data-en="The ones from the Instagram carousel, with links and how to install them. Start with just one.">Las del carrusel de Instagram, con su link y cómo instalarlas. Empieza por una sola.</p>
+    <p class="pnote s27n" data-es="Si el texto empieza con Install o /plugin, pégalo en Claude Code, línea por línea. Si empieza con npx o claude, va en la terminal. ¿Te enredas? Pásale el link a Claude Code y pídele que te la instale. Y ojo, antes de instalar cualquier skill, revisa de quién es y qué hace." data-en="If the text starts with Install or /plugin, paste it into Claude Code, one line at a time. If it starts with npx or claude, it goes in the terminal. Stuck? Give Claude Code the link and ask it to install it for you. And before you install any skill, check who made it and what it does.">Si el texto empieza con Install o /plugin, pégalo en Claude Code, línea por línea. Si empieza con npx o claude, va en la terminal. ¿Te enredas? Pásale el link a Claude Code y pídele que te la instale. Y ojo, antes de instalar cualquier skill, revisa de quién es y qué hace.</p>
+    <div id="s27"></div>
+  </section>
+  <div class="sksoon"><b data-es="Vienen más" data-en="More on the way">Vienen más</b><div class="items"><div class="item"><b data-es="Mi estilo de escritura" data-en="My writing style">Mi estilo de escritura</b><span class="soon" data-es="muy pronto" data-en="coming soon">muy pronto</span></div><div class="item"><b data-es="Limpieza de bandeja semanal" data-en="Weekly inbox cleanup">Limpieza de bandeja semanal</b><span class="soon" data-es="muy pronto" data-en="coming soon">muy pronto</span></div></div>
+</section>
+<section class="view" id="v-aprende" hidden>
+  <div class="arth pic"><img class="stk" src="obj-book.webp" width="468" height="327" alt="">
+    <h2 data-es="12 tips del creador de Claude Code" data-en="12 tips from the creator of Claude Code">12 tips del creador de Claude Code</h2>
+    <p data-es="Boris Cherny, el creador de Claude Code, contó cómo lo usa él. Te dejo sus 12 tips con lo que recomienda en cada uno y un ejemplo que puedes copiar y usar en tu proyecto." data-en="Boris Cherny, the creator of Claude Code, shared how he uses it. Here are his 12 tips with what he recommends for each one and an example you can copy and use in your project.">Boris Cherny, el creador de Claude Code, contó cómo lo usa él. Te dejo sus 12 tips con lo que recomienda en cada uno y un ejemplo que puedes copiar y usar en tu proyecto.</p>
+    <div class="pick"><b id="who-l" data-es="¿Qué quieres crear? Elige uno y te cambio los ejemplos." data-en="What do you want to make? Pick one and I'll switch the examples.">¿Qué quieres crear? Elige uno y te cambio los ejemplos.</b><div id="who" role="group" aria-labelledby="who-l"></div></div>
+  </div>
+  <ol class="grid" id="tips"></ol>
+  <p class="src"><span data-es="Para usar Claude Code necesitas mínimo el plan Pro. Projects todavía está en beta, así que puede que no te salga. Resumí lo que recomienda Boris con mis palabras, y los ejemplos son míos." data-en="To use Claude Code you need at least the Pro plan. Projects is still in beta, so you might not see it yet. I summed up what Boris recommends in my own words, and the examples are mine.">Para usar Claude Code necesitas mínimo el plan Pro. Projects todavía está en beta, así que puede que no te salga. Resumí lo que recomienda Boris con mis palabras, y los ejemplos son míos.</span> <a href="https://x.com/bcherny/status/2135821781680509089" target="_blank" rel="noopener" data-es="Ver el hilo original" data-en="See the original thread">Ver el hilo original</a></p>
+  <div class="item next"><b data-es="¿Qué son los agentes?" data-en="What are agents?">¿Qué son los agentes?</b><span class="soon" data-es="muy pronto" data-en="coming soon">muy pronto</span></div>
+  <section class="s27" id="s-mapa">
+    <h2 data-es="Entiende tu app antes de pedir código" data-en="Understand your app before you ask for code">Entiende tu app antes de pedir código</h2>
+    <p class="s27p" data-es="5 páginas gratis para aprender cómo está hecha una app por dentro, y 2 prompts para Claude, Codex o la IA que uses." data-en="5 free sites to learn how an app is put together, and 2 prompts for Claude, Codex or whichever AI you use.">5 páginas gratis para aprender cómo está hecha una app por dentro, y 2 prompts para Claude, Codex o la IA que uses.</p>
+    <div id="mapa-list"></div>
+  </section>
+</section>
+<section class="view" id="v-apps" hidden>
+  <div class="arth pic"><img class="stk" src="obj-computer.webp" width="468" height="429" alt="">
+    <h2>Apps</h2>
+    <p data-es="Mini apps que puedes crear con tu IA y abrir en tu propia computadora." data-en="Mini apps you can make with your AI and open on your own computer.">Mini apps que puedes crear con tu IA y abrir en tu propia computadora.</p>
+  </div>
+  <div class="grid skgrid">
+    <article class="card skill" id="app-editor">
+      <div class="skl">
+        <h3 data-es="Edita tus videos con Codex o Claude" data-en="Edit your videos with Codex or Claude">Edita tus videos con Codex o Claude</h3>
+        <p class="why" data-es="Así edito mis reels. Le paso el video y las capturas que quiero mostrar, y mi Codex pone los subtítulos en dos idiomas, los zooms, las animaciones, el color y el sonido. El último salió a la primera." data-en="This is how I edit my reels. I hand over the video and the screenshots I want to show, and my Codex adds the subtitles in two languages, the zooms, the animations, the color and the sound. The last one came out right on the first try.">Así edito mis reels. Le paso el video y las capturas que quiero mostrar, y mi Codex pone los subtítulos en dos idiomas, los zooms, las animaciones, el color y el sonido. El último salió a la primera.</p>
+        <div class="meta"><span data-es="Subtítulos" data-en="Subtitles">Subtítulos</span><span data-es="Zooms y animaciones" data-en="Zooms and animations">Zooms y animaciones</span><span data-es="Portada" data-en="Cover">Portada</span></div>
+        <div class="works"><b data-es="Funciona en" data-en="Works in">Funciona en</b><span>Codex</span><span>Claude Code</span></div>
+        <button class="copy" type="button" id="ed-copy" style="margin-top:0" data-es="Copiar prompt" data-en="Copy prompt">Copiar prompt</button>
+        <p class="pnote" data-es="Pon tu video y tus capturas en una carpeta de tu computadora, ábrela en Codex o Claude Code y pega el prompt. Codex viene en el plan gratis de ChatGPT, con límites. Claude Code necesita mínimo el plan Pro." data-en="Put your video and screenshots in a folder on your computer, open it in Codex or Claude Code and paste the prompt. Codex comes with the free ChatGPT plan, with limits. Claude Code needs at least the Pro plan.">Pon tu video y tus capturas en una carpeta de tu computadora, ábrela en Codex o Claude Code y pega el prompt. Codex viene en el plan gratis de ChatGPT, con límites. Claude Code necesita mínimo el plan Pro.</p>
+        <p class="repo"><span data-es="Los colores, las letras y los idiomas del prompt son los míos. Cámbialos por los tuyos, y si todavía no sabes cuáles son, empieza por aquí:" data-en="The colors, fonts and languages in the prompt are mine. Swap in your own, and if you don’t know what they are yet, start here:">Los colores, las letras y los idiomas del prompt son los míos. Cámbialos por los tuyos, y si todavía no sabes cuáles son, empieza por aquí:</span> <a href="#skills" data-es="crea tu guía de estilo" data-en="create your style guide">crea tu guía de estilo</a></p>
+        <p class="repo"><span data-es="¿Lo prefieres como skill, para no pegar el prompt cada vez? Está gratis en mi GitHub:" data-en="Prefer it as a skill, so you don’t have to paste the prompt every time? It’s free on my GitHub:">¿Lo prefieres como skill, para no pegar el prompt cada vez? Está gratis en mi GitHub:</span> <a href="https://github.com/odaiclet/skills/tree/main/content-creation/skills/reel-editor" target="_blank" rel="noopener">github.com/odaiclet/skills</a></p>
+      </div>
+      <figure class="appshot tall">
+        <img src="editor-portada.jpg" width="720" height="1280" alt="Portada del reel de Oda: haz tus videos solo con tu Claude o Codex · Oda's reel cover: make your videos with just your Claude or Codex">
+        <figcaption data-es="La portada del video donde lo explico" data-en="The cover of the video where I explain it">La portada del video donde lo explico</figcaption>
+      </figure>
+      <details><summary data-es="Ver el prompt completo" data-en="See the full prompt">Ver el prompt completo</summary><pre id="ed-pre"></pre></details>
+    </article>
+    <article class="card skill">
+      <div class="skl">
+        <h3 data-es="Crea tu propio estudio de reels" data-en="Create your own reel studio">Crea tu propio estudio de reels</h3>
+        <p class="why" data-es="Guarda tus ideas, arma el prompt para tu guion y haz la portada en el mismo lugar. Pegas un solo prompt, contestas unas preguntas y tu IA te lo construye." data-en="Save your ideas, put together the prompt for your script and make the cover in one place. You paste one prompt, answer a few questions and your AI builds it for you.">Guarda tus ideas, arma el prompt para tu guion y haz la portada en el mismo lugar. Pegas un solo prompt, contestas unas preguntas y tu IA te lo construye.</p>
+        <div class="meta"><span data-es="Guiones" data-en="Scripts">Guiones</span><span data-es="Portadas" data-en="Covers">Portadas</span><span data-es="Sin programar" data-en="No coding">Sin programar</span></div>
+        <div class="works"><b data-es="Funciona en" data-en="Works in">Funciona en</b><span>Claude Code</span><span>Codex</span></div>
+        <button class="copy" type="button" id="app-copy" data-es="Copiar prompt" data-en="Copy prompt">Copiar prompt</button>
+        <p class="pnote" data-es="Crea una carpeta vacía en tu computadora, ábrela en Claude Code o Codex y pega el prompt. Claude Code necesita mínimo el plan Pro. Codex también viene en el plan gratis de ChatGPT, con límites." data-en="Make an empty folder on your computer, open it in Claude Code or Codex and paste the prompt. Claude Code needs at least the Pro plan. Codex also comes with the free ChatGPT plan, with limits.">Crea una carpeta vacía en tu computadora, ábrela en Claude Code o Codex y pega el prompt. Claude Code necesita mínimo el plan Pro. Codex también viene en el plan gratis de ChatGPT, con límites.</p>
+        <p class="repo"><span data-es="¿Prefieres el mío ya hecho? Aquí está gratis, con todo lo que tiene el estudio que yo uso:" data-en="Want mine, already made? Here it is for free, with everything in the studio I use:">¿Prefieres el mío ya hecho? Aquí está gratis, con todo lo que tiene el estudio que yo uso:</span> <a href="https://github.com/odaiclet/reel-studio" target="_blank" rel="noopener">github.com/odaiclet/reel-studio</a></p>
+      </div>
+      <figure class="appshot">
+        <img src="reel-studio-portada.jpg" width="1100" height="923" alt="Reel Studio: editor de portadas · cover editor">
+        <figcaption data-es="Así se ve el editor de portadas del mío" data-en="This is the cover editor in mine">Así se ve el editor de portadas del mío</figcaption>
+      </figure>
+      <details><summary data-es="Ver el prompt completo" data-en="See the full prompt">Ver el prompt completo</summary><pre id="app-pre" data-es="Constrúyeme un estudio de reels que corra en mi computadora. Quiero pasar de una idea a un guion y una portada en el mismo lugar. No sé programar, así que explícame todo en palabras simples y en el idioma en que te escribo.
+
+ANTES DE CONSTRUIR
+Hazme estas preguntas, una a la vez, y espera mi respuesta:
+1. ¿De qué trata tu cuenta y a quién le hablas?
+2. ¿Cómo hablas? Pega 2 o 3 captions tuyos.
+3. ¿En qué idioma hablas y en qué idioma van los subtítulos?
+4. ¿Qué 3 o 4 temas repites?
+5. ¿Qué colores y qué tipo de letra usas? Si no sabes, propón 3 opciones y yo elijo.
+
+QUÉ CONSTRUIR
+Una app web local con 3 pantallas:
+
+1. Ideas: guardo ideas para mis reels. Cada una tiene tema, para quién es, qué se lleva la persona, qué puedo enseñar en cámara, duración y estado (borrador, lista para grabar, grabada, publicada).
+
+2. Guion: elijo una idea y la app arma un prompt listo para copiar y pegar en mi IA. El prompt incluye mi voz y pide:
+   - un hook corto para la pantalla
+   - un guion palabra por palabra, con tiempos
+   - subtítulos traducidos, en el mismo orden
+   - qué grabar en cada parte
+   - una sola llamada a la acción
+   - que no invente experiencias, números ni resultados míos, y que marque entre corchetes lo que falte
+   Dame también un espacio para pegar el guion final y guardarlo con la idea.
+
+3. Portada: un editor de 1080 x 1920 donde subo una foto, escribo el título, elijo colores y muevo el texto con el mouse. Muéstrame cómo se corta en 3:4 en la cuadrícula del perfil. Botón para descargar en PNG.
+
+REGLAS
+- Que funcione sin cuentas, sin claves de API y sin pagar nada extra.
+- Usa Node.js y las menos dependencias posibles. Si no tengo Node instalado, guíame.
+- Que solo se abra en mi computadora (127.0.0.1).
+- Guarda todo en mi navegador y dame un botón para exportar una copia.
+- Que se vea bonito y simple, con mis colores.
+
+AL TERMINAR
+Pruébalo tú con una idea de ejemplo: crea la idea, arma el prompt y descarga una portada. Arregla lo que falle. Después dime en 3 pasos cómo abrirlo hoy y cómo abrirlo mañana." data-en="Build me a reel studio that runs on my computer. I want to go from an idea to a script and a cover in one place. I don&#x27;t know how to code, so explain everything in simple words and in the language I write to you in.
+
+BEFORE YOU BUILD
+Ask me these questions, one at a time, and wait for my answer:
+1. What is your account about, and who are you talking to?
+2. How do you talk? Paste 2 or 3 of your captions.
+3. What language do you speak in, and what language are the subtitles in?
+4. What 3 or 4 topics do you repeat?
+5. What colors and what kind of font do you use? If you don&#x27;t know, suggest 3 options and I&#x27;ll choose.
+
+WHAT TO BUILD
+A local web app with 3 screens:
+
+1. Ideas: I save ideas for my reels. Each one has a topic, who it&#x27;s for, what the viewer takes away, what I can show on camera, length and status (draft, ready to film, filmed, posted).
+
+2. Script: I pick an idea and the app puts together a prompt that&#x27;s ready to copy and paste into my AI. The prompt includes my voice and asks for:
+   - a short on-screen hook
+   - a word-for-word script, with timing
+   - translated subtitles, in the same order
+   - what to film in each part
+   - only one call to action
+   - no made-up experiences, numbers or results of mine, with brackets around anything that&#x27;s missing
+   Also give me a space to paste the final script and save it with the idea.
+
+3. Cover: a 1080 x 1920 editor where I upload a photo, write the title, choose colors and move the text with my mouse. Show me how it gets cropped to 3:4 in the profile grid. Add a button to download it as a PNG.
+
+RULES
+- It has to work without accounts, without API keys and without paying for anything extra.
+- Use Node.js and as few dependencies as possible. If I don&#x27;t have Node installed, guide me.
+- It should only open on my computer (127.0.0.1).
+- Save everything in my browser and give me a button to export a copy.
+- Make it pretty and simple, with my colors.
+
+WHEN YOU FINISH
+Test it yourself with a sample idea: create the idea, put together the prompt and download a cover. Fix whatever fails. Then tell me in 3 steps how to open it today and how to open it tomorrow.">Constrúyeme un estudio de reels que corra en mi computadora. Quiero pasar de una idea a un guion y una portada en el mismo lugar. No sé programar, así que explícame todo en palabras simples y en el idioma en que te escribo.
+
+ANTES DE CONSTRUIR
+Hazme estas preguntas, una a la vez, y espera mi respuesta:
+1. ¿De qué trata tu cuenta y a quién le hablas?
+2. ¿Cómo hablas? Pega 2 o 3 captions tuyos.
+3. ¿En qué idioma hablas y en qué idioma van los subtítulos?
+4. ¿Qué 3 o 4 temas repites?
+5. ¿Qué colores y qué tipo de letra usas? Si no sabes, propón 3 opciones y yo elijo.
+
+QUÉ CONSTRUIR
+Una app web local con 3 pantallas:
+
+1. Ideas: guardo ideas para mis reels. Cada una tiene tema, para quién es, qué se lleva la persona, qué puedo enseñar en cámara, duración y estado (borrador, lista para grabar, grabada, publicada).
+
+2. Guion: elijo una idea y la app arma un prompt listo para copiar y pegar en mi IA. El prompt incluye mi voz y pide:
+   - un hook corto para la pantalla
+   - un guion palabra por palabra, con tiempos
+   - subtítulos traducidos, en el mismo orden
+   - qué grabar en cada parte
+   - una sola llamada a la acción
+   - que no invente experiencias, números ni resultados míos, y que marque entre corchetes lo que falte
+   Dame también un espacio para pegar el guion final y guardarlo con la idea.
+
+3. Portada: un editor de 1080 x 1920 donde subo una foto, escribo el título, elijo colores y muevo el texto con el mouse. Muéstrame cómo se corta en 3:4 en la cuadrícula del perfil. Botón para descargar en PNG.
+
+REGLAS
+- Que funcione sin cuentas, sin claves de API y sin pagar nada extra.
+- Usa Node.js y las menos dependencias posibles. Si no tengo Node instalado, guíame.
+- Que solo se abra en mi computadora (127.0.0.1).
+- Guarda todo en mi navegador y dame un botón para exportar una copia.
+- Que se vea bonito y simple, con mis colores.
+
+AL TERMINAR
+Pruébalo tú con una idea de ejemplo: crea la idea, arma el prompt y descarga una portada. Arregla lo que falle. Después dime en 3 pasos cómo abrirlo hoy y cómo abrirlo mañana.</pre></details>
+    </article>
+  </div>
+</section>
+<section class="view" id="v-conectores" hidden>
+  <div class="locked">
+    <div><img class="stk" src="obj-phone.webp" width="468" height="306" alt=""><span class="bigsoon"><svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-es="Muy pronto" data-en="Coming soon">Muy pronto</span></span><h2 style="margin-top:18px" data-es="Conectores" data-en="Connectors">Conectores</h2><p data-es="Cómo conectar Gmail, tu calendario y otras apps para que los prompts trabajen con tus datos." data-en="How to connect Gmail, your calendar and other apps so prompts work with your data.">Cómo conectar Gmail, tu calendario y otras apps para que los prompts trabajen con tus datos.</p></div>
+    <div class="items"><div class="item"><b>Gmail</b><span class="soon" data-es="muy pronto" data-en="coming soon">muy pronto</span></div><div class="item"><b>Google Calendar</b><span class="soon" data-es="muy pronto" data-en="coming soon">muy pronto</span></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-contacto" hidden>
+  <div class="contact">
+    <div>
+      <img class="stk" src="obj-glasses.webp" width="468" height="189" alt=""><h2 data-es="Escríbeme por DM" data-en="Send me a DM">Escríbeme por DM</h2>
+      <p data-es="¿Una consulta, una idea para un prompt o quieres ayuda con el tuyo? Escríbeme en Instagram, ahí respondo." data-en="A question, an idea for a prompt, or want help with yours? Message me on Instagram, that's where I reply.">¿Una consulta, una idea para un prompt o quieres ayuda con el tuyo? Escríbeme en Instagram, ahí respondo.</p>
+      <a class="handle" href="https://instagram.com/odaiclet" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>@odaiclet</a>
+    </div>
+    <div class="dm">
+      <div class="dmh"><div class="ring"><span>O</span></div><div><b>odaiclet</b><small data-es="Oda · Una nerd de IA · Instagram" data-en="Oda · An AI nerd · Instagram">Oda · Una nerd de IA · Instagram</small></div></div>
+      <div class="dmb" id="dmb">
+        <div class="in" data-es="¡Hola! Soy Oda." data-en="Hi! I'm Oda.">¡Hola! Soy Oda.</div>
+        <div class="in" data-es="Cuéntame qué necesitas y te respondo por Instagram." data-en="Tell me what you need and I'll reply on Instagram.">Cuéntame qué necesitas y te respondo por Instagram.</div>
+        <div class="out" id="dm-preview" hidden></div>
+      </div>
+      <div class="quick" id="quick"></div>
+      <div class="dmf">
+        <input id="dm-text" aria-label="Mensaje" placeholder="Escribe tu mensaje…">
+        <a class="send" id="dm-send" href="https://ig.me/m/odaiclet" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3L3 11.5Z" fill="currentColor"/></svg><span data-es="Enviar DM" data-en="Send DM">Enviar DM</span></a>
+      </div>
+      <p class="note" id="dm-note" aria-live="polite" data-es="Se abre Instagram y tu mensaje queda copiado: solo pégalo." data-en="Instagram opens and your message is copied: just paste it.">Se abre Instagram y tu mensaje queda copiado: solo pégalo.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span data-es="Prompts de productividad · hechos y probados con Claude" data-en="Productivity prompts · made and tested with Claude">Prompts de productividad · hechos y probados con Claude</span><a href="#contacto" data-es="¿Una idea? Escríbeme" data-en="Got an idea? Write to me">¿Una idea? Escríbeme</a></div></footer>
+
+<script src="skill-stories.js"></script>
+<script src="app-editor.js"></script>
+<script src="web-prompts.js"></script>
+<script src="skills-2027.js"></script>
+<script src="mapa.js"></script>
+<script>
+{
+const P=[
+{id:"direct",sec:"ai",works:{es:["Claude · Ajustes → Instrucciones para Claude","ChatGPT · Personalización → Instrucciones personalizadas","Gemini · Ajustes → Instrucciones para Gemini"],en:["Claude · Settings → Instructions for Claude","ChatGPT · Personalization → Custom instructions","Gemini · Settings → Instructions for Gemini"]},short:{es:"Respuestas directas",en:"Straight answers"},title:{es:"Respuestas directas, sin relleno",en:"Straight answers, no filler"},why:{es:"Lo pegas una vez en las instrucciones de tu IA y se acaba el texto de relleno, las introducciones y los resúmenes en todos tus chats.",en:"Paste it once into your AI's instructions and say goodbye to filler, intros and recaps in every chat."},uses:{es:["Se pega 1 vez","1 min"],en:["Paste once","1 min"]},note:{es:"No va en el chat: pégalo en las instrucciones de tu IA (ver \"Funciona en\"). Así aplica a todas tus conversaciones.",en:"It doesn't go in the chat: paste it into your AI's instructions (see \"Works in\"). That way it applies to every conversation."},
+text:{es:`Responde directo y corto. No repitas mi pregunta. Sin introducción ni resumen al final.
+Si te falta información, hazme UNA pregunta antes de responder.
+Si necesito más detalle, te lo pido.
+No crees artefactos ni documentos sin preguntarme primero.`,
+en:`Answer directly and briefly. Don't repeat my question. No intro and no summary at the end.
+If you're missing information, ask me ONE question before answering.
+If I need more detail, I'll ask.
+Don't create artifacts or documents without asking me first.`}},
+{id:"tone",sec:"ai",works:{es:["Claude · Ajustes → Instrucciones para Claude","ChatGPT · Personalización → Instrucciones personalizadas","Gemini · Ajustes → Instrucciones para Gemini"],en:["Claude · Settings → Instructions for Claude","ChatGPT · Personalization → Custom instructions","Gemini · Settings → Instructions for Gemini"]},short:{es:"Tu tono y estilo",en:"Your tone & style"},title:{es:"Que tu IA te hable como tú quieres",en:"Make your AI talk to you your way"},why:{es:"Dile cómo te gusta que te hablen y cómo aprendes mejor (por ejemplo, si tienes TDAH o eres muy visual). Rellena los corchetes y bórralos.",en:"Tell it how you like to be spoken to and how you learn best (for example, if you have ADHD or you're very visual). Fill in the brackets and delete them."},uses:{es:["Se pega 1 vez","3 min"],en:["Paste once","3 min"]},note:{es:"Combínalo con \"Respuestas directas\": pega los dos juntos en el mismo campo.",en:"Combine it with \"Straight answers\": paste both together in the same field."},
+text:{es:`Sobre mí: [a qué te dedicas / en qué usas la IA].
+Tono: háblame [cercano y casual / profesional / con humor / como un amigo experto]. Tutéame. [Responde siempre en español.]
+Cómo aprendo mejor: [tengo TDAH / soy muy visual / prefiero ejemplos]. Por eso:
+- Usa listas, tablas o pasos numerados en vez de párrafos largos.
+- Pon lo más importante primero, en negrita.
+- Dame un paso a la vez cuando sea un proceso.
+- Explícame con ejemplos de la vida real o de [mi trabajo / mi tema].
+Evita: [tecnicismos sin explicar / emojis / frases motivacionales / disculpas].`,
+en:`About me: [what you do / what you use AI for].
+Tone: talk to me in a [warm and casual / professional / funny / expert-friend] way. [Always answer in English.]
+How I learn best: [I have ADHD / I'm very visual / I prefer examples]. So:
+- Use lists, tables or numbered steps instead of long paragraphs.
+- Put the most important thing first, in bold.
+- Give me one step at a time when it's a process.
+- Explain with real-life examples or examples from [my work / my topic].
+Avoid: [unexplained jargon / emojis / motivational phrases / apologies].`}},
+{id:"inbox",works:{es:["Claude + Gmail conectado"],en:["Claude + Gmail connected"]},star:1,short:{es:"Limpia mi bandeja",en:"Clean my inbox"},proof:{es:"Probado en una bandeja real: 2600 sin leer → 12, sin borrar nada sin permiso.",en:"Tested on a real inbox: 2600 unread → 12, nothing deleted without permission."},title:{es:"Limpia mi bandeja",en:"Clean my inbox"},why:{es:"Cientos de correos sin leer. Claude los agrupa en una hoja por remitente, tú marcas qué guardar o archivar, y él hace el resto.",en:"Hundreds of unread emails. Claude groups them in a sheet by sender, you mark what to keep or archive, and it does the rest."},uses:{es:["Gmail conectado","Hoja de Claude","20 min"],en:["Gmail connected","Claude sheet","20 min"]},
+text:{es:`Ayúdame a llegar a "cero sin leer" en mi Gmail (la cuenta conectada). Hazlo tú todo; yo solo marco y apruebo.
+
+ALCANCE
+- Todos los correos SIN LEER (is:unread), estén o no en la bandeja de entrada. Excluye Papelera y Spam.
+- Antes de empezar, confirma la cuenta conectada y el total de sin leer. No me hagas más preguntas: usa estas instrucciones.
+
+1) CREA LA HOJA (una pestaña llamada "Correos")
+- Fila 1: "G = guardar (leído, se queda en bandeja) · A = archivar · vacío = Papelera. Marca cada correo en la columna A; las filas grises son solo títulos del remitente."
+- Fila 3, encabezados: A "Marca" | B "Remitente / Asunto" | C "Categoría" | D "Abrir" | E "ID (no editar)". Congela hasta la fila 3.
+- Agrupa POR REMITENTE en orden alfabético. Cada remitente tiene una fila gris en negrita "Nombre (N) · correo", SIN desplegable. Debajo, una fila por correo con su asunto.
+- Columna A: desplegable solo en las filas de correo, con G (verde) y A (azul).
+- Columna C: Promociones – tiendas, Promociones – comida, Banco y crédito, Facturas y servicios, Cuentas y trabajo, Salud y mascotas, Entretenimiento y viajes, Persona real.
+- Columna D: link "Abrir" a cada hilo. Columna E: el ID del hilo.
+- Pon ⚠️ al inicio del asunto en correos importantes: seguridad, alertas de crédito, facturas, pedidos y personas reales.
+- Al final, el total de correos de la lista.
+
+2) AVÍSAME cuando esté lista, con un resumen corto: total, remitentes y los ⚠️. Espera a que escriba "listo". No edites la hoja mientras marco.
+
+3) CUANDO DIGA "listo"
+- Muéstrame el conteo: cuántos A, cuántos G y cuántos van a la Papelera, y nombra los ⚠️ que quedaron sin marcar. Pide mi confirmación una vez.
+- Ejecuta: A = archivar y marcar leído · G = marcar leído · vacío = mover a la Papelera (nunca borrar permanentemente).
+- Actúa SOLO sobre los correos de la hoja. Los que lleguen después, muéstramelos al final y pregúntame.
+- Cada ~60 correos, avísame cuántos van a la Papelera y cuántos faltan.
+
+REGLAS
+- Nunca envíes nada desde mi correo. Nunca borres algo que no esté aprobado en la hoja.
+- Respuestas cortas y visuales: tablas, viñetas, sin relleno.
+- No termines hasta llegar a 0 sin leer o hasta que yo diga basta.`,
+en:`Help me get to "inbox zero unread" in my Gmail (the connected account). Do all the work; I only mark and approve.
+
+SCOPE
+- Every UNREAD email (is:unread), in the inbox or not. Exclude Trash and Spam.
+- Before starting, confirm the connected account and the unread total. Don't ask me anything else: follow these instructions.
+
+1) BUILD THE SHEET (one tab called "Emails")
+- Row 1: "G = keep (read, stays in inbox) · A = archive · blank = Trash. Mark each email in column A; grey rows are sender titles only."
+- Row 3, headers: A "Mark" | B "Sender / Subject" | C "Category" | D "Open" | E "ID (don't edit)". Freeze through row 3.
+- Group BY SENDER, alphabetically. Each sender gets a bold grey row "Name (N) · email" with NO dropdown. Under it, one row per email with its subject.
+- Column A: a dropdown on email rows only, with G (green) and A (blue).
+- Column C: Promotions – shops, Promotions – food, Banking and credit, Bills and services, Accounts and work, Health and pets, Entertainment and travel, Real person.
+- Column D: an "Open" link to each thread. Column E: the thread ID.
+- Put ⚠️ at the start of the subject for important emails: security, credit alerts, bills, orders and real people.
+- At the end, the total number of emails in the list.
+
+2) TELL ME when it's ready, with a short summary: total, senders and the ⚠️ ones. Wait until I type "done". Don't edit the sheet while I'm marking.
+
+3) WHEN I SAY "done"
+- Show me the count: how many A, how many G and how many go to Trash, and name the ⚠️ ones left unmarked. Ask me to confirm once.
+- Then act: A = archive and mark read · G = mark read · blank = move to Trash (never delete permanently).
+- Act ONLY on the emails in the sheet. Show me any that arrived later at the end and ask.
+- Every ~60 emails, tell me how many are in Trash and how many are left.
+
+RULES
+- Never send anything from my email. Never delete anything not approved in the sheet.
+- Short, visual answers: tables, bullets, no filler.
+- Don't stop until unread is 0 or I say stop.`}},
+{id:"bujo",short:{es:"Bullet journal",en:"Bullet journal"},star:1,works:{es:["Claude · Artefactos","ChatGPT · Canvas","Gemini · Canvas"],en:["Claude · Artifacts","ChatGPT · Canvas","Gemini · Canvas"]},title:{es:"Mis pendientes se organizan solos al estilo bullet journal",en:"My to-do list organizes itself, bullet journal style"},why:{es:"Una lista larga y desordenada. Sale ordenada al estilo bullet journal y convertida en una app con tu día, tu semana y tus notas guardadas por fecha.",en:"A long, messy list. It comes back sorted bullet journal style and turned into an app with your day, your week and notes saved by date."},uses:{es:["App de 3 pestañas","10 min"],en:["3-tab app","10 min"]},
+text:{es:`Organiza mi lista de pendientes al estilo bullet journal y conviértela en una app que pueda usar todos los días.
+
+PASO 1: ORDENA LA LISTA
+1) Convierte cada pendiente en una línea corta que empiece con un verbo.
+2) Usa la clave: • tarea · ○ evento · – nota · ★ prioridad · > migrar · < agendar · ✕ hecho.
+3) Si una tarea toma más de 1 hora, divídela en pasos de 25 minutos.
+4) Marca con > lo que lleva más de 2 semanas en la lista y pregúntame si lo migro o lo elimino.
+Pregunta solo si algo es ambiguo; si no, decide y dime qué asumiste.
+
+PASO 2: CREA LA APP
+Hazla como artefacto (en Claude) o en Canvas (en ChatGPT o Gemini): una sola página HTML con 3 pestañas y mis tareas ya cargadas.
+
+1) "Hoy"
+- Arriba, mi día de un vistazo: fecha, mis 3 ★, próximas reuniones y progreso (X de Y hechas).
+- Debajo, columnas de colores pastel por estado: Reuniones, Por hacer, En progreso, Esperando y Hecho.
+- Puedo arrastrar y soltar tarjetas entre columnas (también con el dedo en el celular), y agregar, editar y borrar tareas.
+- Cada tarjeta muestra su símbolo de bullet journal.
+
+2) "Semana"
+- Vista de lunes a domingo con las tareas y reuniones de cada día y cuántas tengo por día.
+- Puedo arrastrar una tarea a otro día.
+
+3) "Notas"
+- Escribo la nota del día y se guarda sola con su fecha.
+- Un calendario o lista de fechas me deja abrir notas anteriores, con flechas de día anterior y siguiente, y un buscador.
+
+REQUISITOS
+- Guarda todo en el navegador (localStorage) para que siga ahí cuando vuelva. Si no está disponible, avísame en la página.
+- Incluye un botón para copiar o exportar mis tareas y notas como respaldo.
+- Diseño limpio, colores pastel, letra grande y legible; que funcione bien en el celular.
+
+Mi lista:
+[pega aquí tu lista]`,
+en:`Organize my to-do list bullet journal style and turn it into an app I can use every day.
+
+STEP 1: SORT THE LIST
+1) Turn each item into a short line that starts with a verb.
+2) Use the key: • task · ○ event · – note · ★ priority · > migrate · < schedule · ✕ done.
+3) If a task takes more than 1 hour, split it into 25-minute steps.
+4) Mark with > anything on the list for over 2 weeks and ask me whether to migrate or drop it.
+Only ask if something is ambiguous; otherwise decide and tell me what you assumed.
+
+STEP 2: BUILD THE APP
+Make it as an artifact (in Claude) or in Canvas (in ChatGPT or Gemini): one HTML page with 3 tabs and my tasks already loaded.
+
+1) "Today"
+- At the top, my day at a glance: date, my 3 ★, upcoming meetings and progress (X of Y done).
+- Below, pastel colour-coded columns by status: Meetings, To do, In progress, Waiting and Done.
+- I can drag and drop cards between columns (with a finger on my phone too), and add, edit and delete tasks.
+- Each card shows its bullet journal symbol.
+
+2) "Week"
+- A Monday to Sunday view with each day's tasks and meetings and how many I have per day.
+- I can drag a task to another day.
+
+3) "Notes"
+- I write today's note and it saves itself with its date.
+- A calendar or list of dates lets me open older notes, with previous and next day arrows, and a search box.
+
+REQUIREMENTS
+- Save everything in the browser (localStorage) so it's still there when I come back. If it isn't available, tell me on the page.
+- Include a button to copy or export my tasks and notes as a backup.
+- Clean design, pastel colours, large readable text; it must work well on my phone.
+
+My list:
+[paste your list here]`}},
+{id:"week",works:{es:["Claude","ChatGPT","Gemini"],en:["Claude","ChatGPT","Gemini"]},short:{es:"Mi semana",en:"My week"},title:{es:"Planea mi semana en 15 minutos",en:"Plan my week in 15 minutes"},why:{es:"Lunes sin plan. Junta tu calendario, tus pendientes y lo que te pidieron por Teams, Slack u otros chats en bloques de foco realistas, con espacio para imprevistos.",en:"Monday with no plan. Merges your calendar, your to-dos and what people asked for on Teams, Slack or other chats into realistic focus blocks, with room for surprises."},uses:{es:["Calendario + Teams, Slack u otros chats","15 min"],en:["Calendar + Teams, Slack or other chats","15 min"]},note:{es:"Funciona mejor con versiones de pago, que permiten conectar tu calendario y tus apps de mensajes. Sin conectarlas, pega tu agenda y tus mensajes.",en:"Works best on paid plans, which let you connect your calendar and messaging apps. Without them, paste your schedule and messages."},
+text:{es:`Planea mi semana. Lee mi calendario de esta semana (o te lo pego abajo) y mi lista de pendientes.
+Si tienes acceso a mi Teams, Slack u otra app de mensajes, revisa los últimos 7 días y suma los compromisos y pedidos que encuentres (dime de qué chat sale cada uno).
+
+1) Lista mis compromisos fijos por día.
+2) Encuentra mis huecos de 90 minutos o más y conviértelos en bloques de foco.
+3) Asigna mis 5 tareas más importantes a esos bloques: la más difícil en mi mejor hora (pregúntame cuál es).
+4) Deja 20% del tiempo libre para imprevistos.
+5) Señala los días sobrecargados y propón qué mover.
+6) Entrégalo como tabla: Día | Hora | Bloque | Tarea.
+
+No crees ni muevas eventos en mi calendario sin mi OK.
+
+Mis pendientes:
+[pega aquí tu lista]`,
+en:`Plan my week. Read my calendar for this week (or I'll paste it below) and my to-do list.
+If you can access my Teams, Slack or another messaging app, review the last 7 days and add the commitments and requests you find (tell me which chat each one comes from).
+
+1) List my fixed commitments by day.
+2) Find my gaps of 90 minutes or more and turn them into focus blocks.
+3) Put my 5 most important tasks into those blocks: the hardest one at my best hour (ask me when that is).
+4) Keep 20% of the time free for surprises.
+5) Flag overloaded days and suggest what to move.
+6) Deliver it as a table: Day | Time | Block | Task.
+
+Don't create or move calendar events without my OK.
+
+My to-dos:
+[paste your list here]`}},
+{id:"meeting",works:{es:["Claude · Tareas programadas","ChatGPT · Tareas","Gemini · Acciones programadas"],en:["Claude · Scheduled tasks","ChatGPT · Tasks","Gemini · Scheduled actions"]},short:{es:"Agenda automática",en:"Auto agenda"},title:{es:"Mi agenda de la semana, en automático",en:"My week's agenda, on autopilot"},why:{es:"Cada lunes, sin pedírselo, tu IA revisa tu calendario y tu Gmail y te dice qué citas y reuniones tienes, qué falta confirmar y qué invitaciones siguen sin respuesta.",en:"Every Monday, without asking, your AI checks your calendar and Gmail and tells you your appointments and meetings, what still needs confirming and which invites are unanswered."},uses:{es:["Tarea programada","Calendario + Gmail"],en:["Scheduled task","Calendar + Gmail"]},note:{es:"Requiere plan de pago y tener conectados tu calendario y tu Gmail. Lo creas una vez y corre solo cada semana.",en:"Requires a paid plan with your calendar and Gmail connected. Set it up once and it runs on its own every week."},
+text:{es:`Crea una tarea programada que corra todos los lunes a las 7:00 a. m. (mi zona horaria) con estas instrucciones:
+
+Revisa mi calendario y mi Gmail y prepárame mi agenda de la semana:
+1) Citas y reuniones de lunes a domingo: día, hora, con quién y dónde o link, en una tabla ordenada por día.
+2) Pendientes de confirmar: invitaciones de mi calendario sin responder, y correos de los últimos 14 días donde alguien propone una cita, reunión o llamada que todavía no está en mi calendario.
+3) Cambios: reuniones canceladas o movidas desde la semana pasada.
+4) Choques: eventos que se cruzan y días con más de 4 horas de reuniones.
+5) Qué preparar: documentos, respuestas o tareas que esos correos piden antes de cada reunión.
+Termina con "Mi semana en 3 líneas" y la lista de cosas que necesitan mi OK.
+
+REGLAS
+- Solo lectura: no aceptes, rechaces ni crees eventos, y no envíes correos sin mi aprobación.
+- Si algo es ambiguo, márcalo con ⚠️ en vez de adivinar.
+
+Antes de programarla, córrela una vez ahora para que vea el resultado, y dime cómo cambiar el día o la hora.`,
+en:`Create a scheduled task that runs every Monday at 7:00 a.m. (my time zone) with these instructions:
+
+Check my calendar and my Gmail and prepare my agenda for the week:
+1) Appointments and meetings Monday to Sunday: day, time, who and where or link, in a table sorted by day.
+2) Waiting on confirmation: calendar invites I haven't answered, and emails from the last 14 days where someone proposes an appointment, meeting or call that isn't on my calendar yet.
+3) Changes: meetings cancelled or moved since last week.
+4) Clashes: overlapping events and days with more than 4 hours of meetings.
+5) What to prepare: documents, replies or tasks those emails ask for before each meeting.
+End with "My week in 3 lines" and the list of things that need my OK.
+
+RULES
+- Read only: don't accept, decline or create events, and don't send emails without my approval.
+- If something is ambiguous, mark it ⚠️ instead of guessing.
+
+Before scheduling it, run it once now so I can see the result, and tell me how to change the day or time.`}},
+{id:"reply",works:{es:["Claude","ChatGPT","Gemini"],en:["Claude","ChatGPT","Gemini"]},short:{es:"Editor sin rodeos",en:"No-nonsense editor"},title:{es:"Editor sin rodeos",en:"No-nonsense editor"},why:{es:"Escribiste un correo, un post o un documento y se siente largo. Te dice qué sobra y por qué, y te devuelve una versión al menos 30% más corta con tu mismo tono.",en:"You wrote an email, post or doc and it feels long. It tells you what to cut and why, and hands back a version at least 30% shorter in your own voice."},uses:{es:["Cualquier texto","3 min"],en:["Any text","3 min"]},note:{es:"Adaptado de “The No-Nonsense Editor” (Hazel Paradise, Medium), con tabla de problemas y un recorte medible.",en:"Adapted from “The No-Nonsense Editor” (Hazel Paradise, Medium), with a problem table and a measurable cut."},
+text:{es:`Actúa como un editor sin rodeos. Tu trabajo es hacer mi texto más claro y más corto, no más bonito.
+
+Contexto: lo va a leer [quién] y quiero que [qué debe hacer o entender el lector].
+
+1) Veredicto en una línea: ¿se entiende a la primera? ¿Qué es lo más débil?
+2) Tabla de problemas: Fragmento | Problema (poco claro, relleno, repetido, voz pasiva, frase larga, jerga) | Arreglo.
+3) Versión editada: mantén mi tono y mis ideas, no agregues ideas nuevas y córtala al menos 30%.
+4) Lo que eliminaste y por qué, una línea por cada cosa.
+
+Sé directo: si un párrafo sobra, dilo.
+
+Mi texto:
+[pega aquí tu texto]`,
+en:`Act as a no-nonsense editor. Your job is to make my text clearer and shorter, not prettier.
+
+Context: it will be read by [who] and I want them to [what the reader should do or understand].
+
+1) One-line verdict: is it clear on first read? What's the weakest part?
+2) Problem table: Excerpt | Problem (unclear, filler, repeated, passive voice, long sentence, jargon) | Fix.
+3) Edited version: keep my tone and ideas, add no new ideas and cut it by at least 30%.
+4) What you removed and why, one line each.
+
+Be blunt: if a paragraph isn't needed, say so.
+
+My text:
+[paste your text here]`}},
+{id:"eisen",works:{es:["Claude","ChatGPT","Gemini"],en:["Claude","ChatGPT","Gemini"]},short:{es:"Eisenhower",en:"Eisenhower"},title:{es:"Prioriza con la matriz de Eisenhower",en:"Prioritize with the Eisenhower matrix"},why:{es:"Todo parece urgente. Separa lo que haces hoy, lo que agendas, lo que delegas y lo que eliminas.",en:"Everything feels urgent. Sorts what to do today, schedule, delegate and drop."},uses:{es:["Cualquier chat","5 min"],en:["Any chat","5 min"]},
+text:{es:`Prioriza mis pendientes con la matriz de Eisenhower.
+
+Para cada tarea decide:
+- Urgente e importante → hacer hoy
+- Importante, no urgente → agendar
+- Urgente, no importante → delegar o resolver en 5 minutos
+- Ni urgente ni importante → eliminar
+
+Usa la fecha de hoy para juzgar la urgencia y pregúntame por mis metas del trimestre si no las sabes. Entrega las 4 listas y, al final, "Mis 3 de hoy".
+
+Pendientes:
+[pega aquí tu lista]`,
+en:`Prioritize my to-dos with the Eisenhower matrix.
+
+For each task decide:
+- Urgent and important → do today
+- Important, not urgent → schedule
+- Urgent, not important → delegate or finish in 5 minutes
+- Neither → drop
+
+Use today's date to judge urgency and ask me about my goals for the quarter if you don't know them. Deliver the 4 lists and, at the end, "My 3 for today".
+
+To-dos:
+[paste your list here]`}},
+{id:"brief",works:{es:["Claude + Gmail y Calendario"],en:["Claude + Gmail and Calendar"]},short:{es:"Prep. de reunión",en:"Meeting prep"},title:{es:"Prepárame para una reunión",en:"Brief me before a meeting"},why:{es:"Llegas sin recordar qué quedó pendiente. Junta en una pantalla lo que hablaron, lo que te pidieron y qué preguntar.",en:"You show up not remembering what was pending. One screen with what you discussed, what they asked and what to ask."},uses:{es:["Gmail y calendario conectados","3 min"],en:["Gmail and calendar connected","3 min"]},
+text:{es:`Prepárame para mi próxima reunión con [persona o tema].
+
+Busca en mi correo y mi calendario de los últimos 30 días y dame, en una sola pantalla:
+1) Quién es y qué relación tenemos.
+2) Qué hablamos la última vez y qué quedó pendiente.
+3) Qué me pidió y si ya le respondí.
+4) 3 preguntas que debo hacer.
+5) 1 riesgo a tener en cuenta.
+
+Indica de qué correo o evento sale cada dato. No envíes nada.`,
+en:`Brief me for my next meeting with [person or topic].
+
+Search my email and calendar from the last 30 days and give me, on one screen:
+1) Who they are and how we're connected.
+2) What we discussed last time and what was left open.
+3) What they asked me for and whether I replied.
+4) 3 questions I should ask.
+5) 1 risk to keep in mind.
+
+Say which email or event each fact comes from. Don't send anything.`}},
+{id:"steps",works:{es:["Claude","ChatGPT","Gemini"],en:["Claude","ChatGPT","Gemini"]},short:{es:"Destrabar proyecto",en:"Unstick a project"},title:{es:"Destraba un proyecto grande",en:"Unstick a big project"},why:{es:"Un proyecto que te paraliza. Lo parte en pasos de 25 minutos, empezando por uno ridículamente fácil.",en:"A project that freezes you. It's split into 25-minute steps, starting with a ridiculously easy one."},uses:{es:["Cualquier chat","2 min"],en:["Any chat","2 min"]},
+text:{es:`Tengo un proyecto que me paraliza: [describe tu proyecto].
+
+Divídelo en pasos de 25 minutos o menos. Cada paso empieza con un verbo concreto y termina en un resultado visible ("abrir el documento y escribir 5 títulos", no "trabajar en el documento").
+Ordénalos para que el primero sea ridículamente fácil y marca cuáles puedo hacer con poca energía.
+Dame solo los primeros 5 pasos y espera a que te diga "listo" para darme los siguientes.`,
+en:`I have a project that freezes me: [describe your project].
+
+Split it into steps of 25 minutes or less. Each step starts with a concrete verb and ends in a visible result ("open the doc and write 5 headings", not "work on the doc").
+Order them so the first is ridiculously easy and mark which ones I can do with low energy.
+Give me only the first 5 steps and wait until I say "done" for the next ones.`}},
+{id:"shutdown",works:{es:["Claude","ChatGPT","Gemini"],en:["Claude","ChatGPT","Gemini"]},short:{es:"Cierre del día",en:"Day shutdown"},title:{es:"Cierre del día en 5 minutos",en:"5-minute end-of-day shutdown"},why:{es:"Terminas el día con la cabeza llena. Te hace 3 preguntas y te deja la lista de mañana lista para desconectarte.",en:"You end the day with a full head. Three questions and tomorrow's list is ready so you can switch off."},uses:{es:["Cualquier chat","5 min"],en:["Any chat","5 min"]},
+text:{es:`Haz conmigo el cierre del día. Pregúntame una cosa a la vez:
+1) ¿Qué terminaste hoy?
+2) ¿Qué quedó abierto?
+3) ¿Qué te preocupa para mañana?
+
+Con mis respuestas: escribe mi lista de mañana con máximo 3 prioridades, mueve lo abierto a "mañana" o "esta semana" y dame una frase corta para cerrar el día. Formato breve, en viñetas.`,
+en:`Run my end-of-day shutdown with me. Ask me one thing at a time:
+1) What did you finish today?
+2) What's still open?
+3) What worries you about tomorrow?
+
+With my answers: write tomorrow's list with at most 3 priorities, move open items to "tomorrow" or "this week" and give me one short line to close the day. Brief, in bullets.`}},
+{id:"decide",works:{es:["Claude","ChatGPT","Gemini"],en:["Claude","ChatGPT","Gemini"]},short:{es:"Decidir",en:"Decide"},title:{es:"Ayúdame a decidir",en:"Help me decide"},why:{es:"Llevas días dándole vueltas. Una tabla con tus propios criterios y su peso muestra qué opción gana y qué información te falta.",en:"You've been going in circles for days. A table with your own weighted criteria shows which option wins and what you're missing."},uses:{es:["Cualquier chat","10 min"],en:["Any chat","10 min"]},
+text:{es:`Ayúdame a decidir: [describe la decisión].
+Opciones: [opción A, opción B, opción C].
+
+1) Pregúntame mis 3 criterios más importantes y cuánto pesa cada uno.
+2) Califica cada opción del 1 al 5 por criterio, en una tabla con el total ponderado.
+3) Dime qué opción gana, qué la haría perder y qué información me falta.
+4) Si la decisión es reversible, propón probar la ganadora durante 2 semanas.
+
+No decidas por mí: dame tu recomendación y yo elijo.`,
+en:`Help me decide: [describe the decision].
+Options: [option A, option B, option C].
+
+1) Ask me for my 3 most important criteria and how much each weighs.
+2) Score each option 1 to 5 per criterion, in a table with the weighted total.
+3) Tell me which option wins, what would make it lose and what information I'm missing.
+4) If the decision is reversible, suggest trying the winner for 2 weeks.
+
+Don't decide for me: give me your recommendation and I'll choose.`}}
+,
+{id:"content",works:{es:["Claude","ChatGPT","Gemini"],en:["Claude","ChatGPT","Gemini"]},short:{es:"Plan de contenido",en:"Content plan"},title:{es:"Asistente de contenido",en:"Content assistant"},why:{es:"Tienes un tema pero no sabes cómo convertirlo en un post que la gente guarde. Te da el ángulo más fuerte, la estructura, el borrador listo y el llamado a la acción, pensados para tu audiencia y tu plataforma.",en:"You have a topic but don't know how to turn it into a post people save. You get the strongest angle, the structure, a ready draft and the call to action, built for your audience and platform."},uses:{es:["Instagram, LinkedIn o blog","10 min"],en:["Instagram, LinkedIn or blog","10 min"]},note:{es:"Adaptado de “The Content Creation Assistant” (Hazel Paradise, Medium), con ángulos a elegir, formato por plataforma y ganchos para probar.",en:"Adapted from “The Content Creation Assistant” (Hazel Paradise, Medium), with angles to choose from, platform formats and hooks to test."},
+text:{es:`Actúa como mi estratega y redactor de contenido.
+
+Tema: [tema]
+Plataforma: [Instagram, LinkedIn, TikTok, blog…]
+Audiencia: [quién es y qué problema tiene]
+Objetivo: [que guarden, comenten, me escriban, compren…]
+Mi tono: [cercano, directo, divertido…]
+
+1) Dame 3 ángulos distintos para el tema y recomienda el más fuerte para esta audiencia, con una línea de por qué.
+2) Con ese ángulo: el gancho de la primera línea o los primeros 2 segundos, la estructura (puntos clave en orden) y 1 dato, ejemplo o historia que lo respalde. Si es un dato, dime de dónde sale; si no estás seguro, dilo.
+3) Escribe el borrador completo en el formato de la plataforma: carrusel con el texto de cada slide, reel con guion y tiempos, o post con el texto final.
+4) Cierra con un llamado a la acción concreto y 3 variantes del gancho para probar.
+
+Sin frases de relleno ni emojis de más.`,
+en:`Act as my content strategist and writer.
+
+Topic: [topic]
+Platform: [Instagram, LinkedIn, TikTok, blog…]
+Audience: [who they are and what problem they have]
+Goal: [saves, comments, DMs, sales…]
+My tone: [warm, direct, funny…]
+
+1) Give me 3 different angles on the topic and recommend the strongest for this audience, with one line on why.
+2) With that angle: the hook for the first line or first 2 seconds, the structure (key points in order) and 1 fact, example or story to back it up. If it's a fact, tell me where it comes from; if you're not sure, say so.
+3) Write the full draft in the platform's format: a carousel with the text for each slide, a reel with a timed script, or a post with the final text.
+4) End with a concrete call to action and 3 hook variants to test.
+
+No filler phrases and no extra emojis.`}},
+{id:"insta",works:{es:["Claude","ChatGPT","Gemini"],en:["Claude","ChatGPT","Gemini"]},short:{es:"Crece en Instagram",en:"Grow on Instagram"},title:{es:"Haz crecer tu Instagram con tus propios datos",en:"Grow your Instagram with your own data"},why:{es:"Los consejos genéricos no sirven para tu cuenta. Este analiza tus últimos posts y te da un plan de 30 días: qué publicar, cuándo y cómo convertir seguidores en comunidad.",en:"Generic growth tips don't fit your account. This one reads your latest posts and gives you a 30-day plan: what to post, when, and how to turn followers into a community."},uses:{es:["Instagram","15 min"],en:["Instagram","15 min"]},note:{es:"Adaptado de “The Instagram Growth Playbook” y “The Engagement Blueprint” (Hazel Paradise, Medium), unidos y basados en tus métricas reales.",en:"Adapted from “The Instagram Growth Playbook” and “The Engagement Blueprint” (Hazel Paradise, Medium), merged and based on your real metrics."},
+text:{es:`Quiero hacer crecer mi cuenta de Instagram de forma orgánica y convertir seguidores en comunidad.
+
+Mi cuenta: [@usuario] · tema: [de qué trato] · seguidores: [número]
+Mis últimos 10 posts (para cada uno: tipo, tema, alcance, guardados, comentarios y compartidos):
+[pega aquí tus datos o capturas de Estadísticas]
+
+1) Diagnóstico: qué formatos y temas me funcionan mejor y peor, con los números que te di. No inventes métricas.
+2) 3 estrategias hechas para mi cuenta (no consejos genéricos), cada una con pasos concretos.
+3) Calendario de 30 días: día, formato, tema, gancho y objetivo (alcance, guardados o conversación).
+4) Comunidad: 5 ideas de contenido interactivo (encuestas, preguntas, retos) y cómo responder comentarios para que la conversación siga, con 3 respuestas de ejemplo.
+5) Las 3 métricas que debo revisar cada semana y qué hago si suben o bajan.`,
+en:`I want to grow my Instagram account organically and turn followers into a community.
+
+My account: [@username] · topic: [what I post about] · followers: [number]
+My last 10 posts (for each: type, topic, reach, saves, comments and shares):
+[paste your data or Insights screenshots here]
+
+1) Diagnosis: which formats and topics work best and worst for me, using the numbers I gave you. Don't make up metrics.
+2) 3 strategies built for my account (not generic tips), each with concrete steps.
+3) A 30-day calendar: day, format, topic, hook and goal (reach, saves or conversation).
+4) Community: 5 interactive content ideas (polls, questions, challenges) and how to reply to comments to keep the conversation going, with 3 sample replies.
+5) The 3 metrics to check every week and what to do if they go up or down.`}}];
+P.push(...(window.WEB_PROMPTS||[]));
+const TX={es:{webTag:"Nuevo",webT:"Haz tu página web con Claude",webS:"Los prompts de mi serie de videos, en orden: escoge, diseña, lanza y mantén tu página.",secTag:"Empieza aquí",secT:"Optimiza tu IA a tu gusto",secS:"Se pegan una sola vez en las instrucciones de tu IA y cambian todas tus conversaciones.",secM:"Prompts para tu día a día",count:n=>n+" prompts listos para copiar",copy:"Copiar prompt",copied:"Copiado ✓",fail:"Selecciona el texto y cópialo",open:"Ver el prompt completo",ph:"Buscar prompt…",fav:"Más usado",works:"Funciona en",hint:"Toca otro nodo del mapa para cambiar de prompt",quick:["Tengo una consulta","Tengo una idea para un prompt","Quiero ayuda con mi prompt"],dmph:"Escribe tu mensaje…",copiedNote:"Tu mensaje quedó copiado: pégalo en el chat de Instagram.",noCopy:"Copia tu mensaje antes de abrir Instagram."},
+en:{webTag:"New",webT:"Make your website with Claude",webS:"The prompts from my video series, in order: choose, design, launch and maintain your page.",secTag:"Start here",secT:"Tune your AI to your taste",secS:"Paste them once into your AI's instructions and every conversation changes.",secM:"Prompts for your day-to-day",count:n=>n+" prompts ready to copy",copy:"Copy prompt",copied:"Copied ✓",fail:"Select the text and copy it",open:"See the full prompt",ph:"Search prompts…",fav:"Most used",works:"Works in",hint:"Tap another node on the map to switch prompts",quick:["I have a question","I have an idea for a prompt","I want help with my prompt"],dmph:"Write your message…",copiedNote:"Your message is copied: paste it into the Instagram chat.",noCopy:"Copy your message before opening Instagram."}};
+let lang="es";
+try{lang=localStorage.getItem("lang")||"es"}catch(e){}
+if(!TX[lang])lang="es";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const grid=document.getElementById("grid"),q=document.getElementById("q");
+const render=()=>{
+  const t=TX[lang],term=q.value.trim().toLowerCase();
+  const list=P.filter(p=>!term||(p.title[lang]+" "+p.why[lang]+" "+p.text[lang]).toLowerCase().includes(term));
+  const cardH=p=>`<article class="card"${p.hash?` id="w-${p.hash}"`:""}><h3>${esc(p.title[lang])}</h3><p class="why">${esc(p.why[lang])}</p><div class="meta">${p.star?`<span class="star">${t.fav}</span>`:""}${p.uses[lang].map(u=>`<span>${esc(u)}</span>`).join("")}</div><div class="works"><b>${t.works}</b>${p.works[lang].map(w=>`<span>${esc(w)}</span>`).join("")}</div>${p.note?`<p class="pnote">${esc(p.note[lang])}</p>`:""}<details><summary>${t.open}</summary><pre id="pre-${p.id}">${esc(p.text[lang])}</pre></details><button class="copy" data-copy="${p.id}">${t.copy}</button></article>`;const ai=list.filter(p=>p.sec==="ai"),web=list.filter(p=>p.sec==="web"),rest=list.filter(p=>!p.sec);grid.innerHTML=(ai.length?`<div class="sec"><span class="stag">${t.secTag}</span><h2>${t.secT}</h2><p>${t.secS}</p></div>`+ai.map(cardH).join(""):"")+(web.length?`<div class="sec" id="w-paginas"><span class="stag">${t.webTag}</span><h2>${t.webT}</h2><p>${t.webS}</p></div>`+web.map(cardH).join(""):"")+(rest.length&&(ai.length||web.length)?`<div class="sec"><h2>${t.secM}</h2></div>`:"")+rest.map(cardH).join("");
+  document.getElementById("empty").hidden=list.length>0;
+  document.getElementById("count").textContent=t.count(P.length);
+};
+
+const NS="http://www.w3.org/2000/svg",S=document.getElementById("kgs"),KG=document.getElementById("kg");
+const CATS=[{id:"c-ai",c:"#F7E7A1",l:{es:"Optimiza tu IA",en:"Tune your AI"},p:["direct","tone"]},{id:"c-mail",c:"#F4B8CC",l:{es:"Correo y escritura",en:"Email & writing"},p:["reply","inbox"]},{id:"c-meet",c:"#CDB9EE",l:{es:"Reuniones",en:"Meetings"},p:["meeting","brief"]},{id:"c-org",c:"#BFD3B0",l:{es:"Organizar",en:"Organize"},p:["week","eisen","bujo"]},{id:"c-focus",c:"#D79A6B",l:{es:"Enfoque",en:"Focus"},p:["steps","shutdown"]},{id:"c-dec",c:"#F3D58F",l:{es:"Decidir",en:"Decide"},p:["decide"]},{id:"c-social",c:"#E7D7BD",l:{es:"Contenido y redes",en:"Content & social"},p:["content","insta"]}];
+const TOOL_C="#B98A6A";const TOOLS=[{id:"t-gmail",l:{es:"Gmail",en:"Gmail"},p:["inbox","brief"]},{id:"t-cal",l:{es:"Calendario",en:"Calendar"},p:["week","brief"]},{id:"t-sheet",l:{es:"Hoja de Claude",en:"Claude sheet"},p:["inbox"]}];
+const LOCKS=[{id:"l-web",l:{es:"Páginas web · nuevo",en:"Websites · new"},go:"paginas",open:1},{id:"l-skills",l:{es:"Skills · nuevo",en:"Skills · new"},go:"skills",open:1},{id:"l-learn",l:{es:"Aprende · nuevo",en:"Learn · new"},go:"aprende",open:1},{id:"l-conn",l:{es:"Conectores · pronto",en:"Connectors · soon"},go:"conectores",t:["t-gmail","t-cal"]}];
+let N=[],E=[],W=0,H=0,alpha=1,raf=0,sel="inbox",focus=null,drag=null,inited=false;
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pos={};
+const graphData=()=>{
+  const n=[{id:"hub",k:"hub",l:{es:"Mis prompts",en:"My prompts"}}],e=[];
+  const pc={};CATS.forEach(c=>{n.push({id:c.id,k:"cat",l:c.l,c:c.c});e.push(["hub",c.id,"hc"]);c.p.forEach(p=>{pc[p]=c.c;e.push([c.id,"p-"+p,"cp"])})});
+  P.filter(p=>p.sec!=="web").forEach(p=>n.push({id:"p-"+p.id,k:"p",l:p.short,pid:p.id,c:pc[p.id]||"#E7D7BD"}));
+  TOOLS.forEach(t=>{n.push({id:t.id,k:"tool",l:t.l,c:TOOL_C});t.p.forEach(p=>e.push([t.id,"p-"+p,"tp"]))});
+  LOCKS.forEach(x=>{n.push({id:x.id,k:"lock",l:x.l,go:x.go,open:x.open});e.push(["hub",x.id,"hl"]);(x.t||[]).forEach(t=>e.push([x.id,t,"lt"]))});
+  return [n,e];
+};
+const buildGraph=()=>{
+  N.forEach(n=>{pos[n.id]={x:n.x,y:n.y}});
+  const [n,e]=graphData();
+  S.innerHTML="";
+  const gl=document.createElementNS(NS,"g"),gn=document.createElementNS(NS,"g");S.append(gl,gn);
+  const by={};
+  N=n.map(d=>{
+    const o=Object.assign({x:0,y:0,vx:0,vy:0},d,pos[d.id]||{});by[o.id]=o;
+    const g=document.createElementNS(NS,"g");g.setAttribute("class","kg-n "+o.k+(o.open?" open":""));g.setAttribute("tabindex","0");g.setAttribute("role","button");
+    const r=document.createElementNS(NS,"rect"),t=document.createElementNS(NS,"text");
+    t.textContent=o.l[lang];g.append(r,t);gn.append(g);
+    const tw=t.getComputedTextLength()||o.l[lang].length*7.5;
+    o.h=o.k==="hub"?38:30;o.w=tw+(o.k==="hub"?32:24);
+    r.setAttribute("x",-o.w/2);r.setAttribute("y",-o.h/2);r.setAttribute("width",o.w);r.setAttribute("height",o.h);r.setAttribute("rx",o.h/2);
+    t.setAttribute("x",-tw/2);t.setAttribute("y",0);
+    g.setAttribute("aria-label",o.l[lang]);if(o.c)g.style.setProperty("--c",o.c);o.g=g;
+    g.addEventListener("pointerdown",ev=>{drag={n:o,moved:false,sx:ev.clientX,sy:ev.clientY};g.setPointerCapture(ev.pointerId);ev.preventDefault()});
+    g.addEventListener("pointermove",ev=>{if(!drag||drag.n!==o)return;if(Math.abs(ev.clientX-drag.sx)+Math.abs(ev.clientY-drag.sy)>4)drag.moved=true;if(!drag.moved)return;const b=S.getBoundingClientRect();o.x=ev.clientX-b.left;o.y=ev.clientY-b.top;o.vx=o.vy=0;o.fixed=true;heat(.35)});
+    g.addEventListener("pointerup",()=>{if(drag&&drag.n===o){o.fixed=false;if(!drag.moved)tap(o)}drag=null});
+    g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();tap(o)}});
+    return o;
+  });
+  E=e.map(([a,b,k])=>{const l=document.createElementNS(NS,"line");l.setAttribute("class","kg-e");const c=(k==="cp"||k==="tp")?by[b].c:k==="hc"?by[b].c:null;if(c)l.style.setProperty("--ec",c);gl.append(l);return{a:by[a],b:by[b],k,l}});
+  if(W&&!inited)place();
+  paint();applyState();heat(.25);
+};
+const place=()=>{
+  inited=true;const cx=W/2,cy=H/2+18,rx=(W-40)/2,ry=(H-70)/2,by={},ang={};N.forEach(o=>by[o.id]=o);
+  const put=(id,a,f)=>{const o=by[id];if(!o)return;ang[id]=a;o.x=cx+Math.cos(a)*rx*f;o.y=cy+Math.sin(a)*ry*f;o.vx=o.vy=0};
+  put("hub",0,0);
+  CATS.forEach((c,k)=>{const a=-Math.PI/2+k*2*Math.PI/CATS.length;put(c.id,a,.42);const n=c.p.length;c.p.forEach((p,i)=>put("p-"+p,a+(i-(n-1)/2)*.42,.86))});
+  TOOLS.forEach(t=>{const as=t.p.map(p=>ang["p-"+p]);const m=Math.atan2(as.reduce((s,a)=>s+Math.sin(a),0),as.reduce((s,a)=>s+Math.cos(a),0));put(t.id,m,.66)});
+  const gaps=[3.5,4.5].map(g=>-Math.PI/2+g*2*Math.PI/CATS.length);
+  put("l-skills",gaps[0],.62);put("l-learn",gaps[1],.62);
+  put("l-web",-Math.PI/2+5.5*2*Math.PI/CATS.length,.62);put("l-conn",(ang["t-gmail"]+ang["t-cal"])/2+.5,.3);
+};
+const LEN={hc:.16,cp:.12,tp:.16,hl:.22,lt:.12};
+const step=()=>{
+  const R=Math.min(W,H),cx=W/2,cy=H/2+10,rep=R*3;
+  for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){
+    const a=N[i],b=N[j];let dx=a.x-b.x,dy=a.y-b.y;const d2=dx*dx+dy*dy+.01;const m=rep/d2*alpha;
+    a.vx+=dx*m*.05;a.vy+=dy*m*.05;b.vx-=dx*m*.05;b.vy-=dy*m*.05;
+    const ox=(a.w+b.w)/2+10-Math.abs(dx),oy=(a.h+b.h)/2+8-Math.abs(dy);
+    if(ox>0&&oy>0){if(oy<ox){const s=(dy<0?-1:1)*oy*.42;a.vy+=s;b.vy-=s}else{const s=(dx<0?-1:1)*ox*.42;a.vx+=s;b.vx-=s}}
+  }
+  E.forEach(e=>{const dx=e.b.x-e.a.x,dy=e.b.y-e.a.y,d=Math.sqrt(dx*dx+dy*dy)||1,f=(d-R*LEN[e.k]-40)*.015/d*alpha;e.a.vx+=dx*f;e.a.vy+=dy*f;e.b.vx-=dx*f;e.b.vy-=dy*f});
+  N.forEach(o=>{const g=o.k==="hub"?.05:.004;o.vx+=(cx-o.x)*g*alpha;o.vy+=(cy-o.y)*g*alpha;
+    if(o.fixed){o.vx=o.vy=0}else{o.vx*=.78;o.vy*=.78;o.x+=o.vx;o.y+=o.vy}
+    o.x=Math.max(o.w/2+8,Math.min(W-o.w/2-8,o.x));o.y=Math.max(o.h/2+48,Math.min(H-o.h/2-10,o.y))});
+  alpha*=.985;
+};
+const paint=()=>{E.forEach(e=>{e.l.setAttribute("x1",e.a.x);e.l.setAttribute("y1",e.a.y);e.l.setAttribute("x2",e.b.x);e.l.setAttribute("y2",e.b.y)});N.forEach(o=>o.g.setAttribute("transform","translate("+o.x.toFixed(1)+","+o.y.toFixed(1)+")"))};
+const loop=()=>{step();paint();if(alpha>.02||drag)raf=requestAnimationFrame(loop);else raf=0};
+const heat=a=>{if(!W)return;alpha=Math.max(alpha,a);if(RM){for(let i=0;i<220&&alpha>.02;i++)step();paint();return}if(!raf)raf=requestAnimationFrame(loop)};
+const applyState=()=>{
+  const c=focus||"p-"+sel,nb=new Set([c]);E.forEach(e=>{if(e.a.id===c)nb.add(e.b.id);if(e.b.id===c)nb.add(e.a.id)});
+  N.forEach(o=>{o.g.classList.toggle("sel",o.id==="p-"+sel);o.g.classList.toggle("dim",!!focus&&!nb.has(o.id))});
+  E.forEach(e=>{const on=e.a.id===c||e.b.id===c;e.l.classList.toggle("hi",on);e.l.classList.toggle("dim",!!focus&&!on)});
+};
+const tap=o=>{
+  if(o.k==="p"){focus=null;select(o.pid);if(innerWidth<860)document.getElementById("kchat").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})}
+  else if(o.k==="lock")location.hash=o.go;
+  else if(o.id==="t-gmail"||o.id==="t-cal"){focus=focus===o.id?null:o.id}
+  else focus=focus===o.id?null:o.id;
+  applyState();
+};
+const select=id=>{
+  const p=P.find(x=>x.id===id);if(!p)return;sel=id;
+  document.getElementById("k-av").textContent=p.title[lang].charAt(0);
+  document.getElementById("k-title").textContent=p.title[lang];
+  document.getElementById("k-sub").textContent=p.uses[lang].join(" · ");
+  document.getElementById("k-pin").textContent=(p.proof||p.why)[lang];
+  const tx=p.text[lang];document.getElementById("k-me").textContent=tx.length>170?tx.slice(0,170).trim()+"…":tx;
+  document.getElementById("k-chip").textContent=TX[lang].hint;
+  document.getElementById("k-copy").dataset.copy=id;
+  if(N.length)applyState();
+};
+const ro=new ResizeObserver(()=>{const w=KG.clientWidth,h=KG.clientHeight;if(!w||!h)return;
+  if(w===W&&h===H)return;W=w;H=h;S.setAttribute("viewBox","0 0 "+W+" "+H);if(N.length){place();paint();heat(.4)}});
+ro.observe(KG);
+const TIPS=[
+{"t":{"es":"Trabaja en Projects","en":"Work in Projects"},"b":{"es":"Él hace como el 95% de su trabajo ahí, porque le puede dar varias tareas grandes a Claude y Claude las reparte entre agentes. Si necesita ayuda con algo, le avisa.","en":"He does about 95% of his work there, because he can give Claude several big tasks and Claude splits them up among agents. If it needs help with something, it lets him know."},"w":{"es":"App de Claude → Code → Projects","en":"Claude app → Code → Projects"},"x":{"app":{"es":"Quiero hacer una app de hábitos para iPhone. Reparte las pantallas, la base de datos y las notificaciones para que avancen al mismo tiempo, y avísame cuando tenga que decidir algo.","en":"I want to make a habit app for iPhone. Split up the screens, the database and the notifications so they move forward at the same time, and let me know when I have to decide something."},"web":{"es":"Quiero una página web para mi negocio con inicio, servicios y contacto. Trabaja en las tres a la vez y muéstrame cómo va quedando cada una.","en":"I want a website for my business with home, services and contact pages. Work on all three at once and show me how each one is coming along."},"cre":{"es":"Ayúdame con mi contenido del próximo mes. Quiero que investigues 10 temas, escribas los guiones y me hagas los captions, y que me pases cada parte para aprobarla.","en":"Help me with my content for next month. I want you to research 10 topics, write the scripts and do the captions, and send me each part so I can approve it."}}},
+{"t":{"es":"Córrelo en la nube","en":"Run it in the cloud"},"b":{"es":"Antes corría todo en su laptop y ahora casi todo está en la nube, así Claude puede trabajar por horas aunque la cierre. En local solo deja lo que de verdad necesita su computadora.","en":"He used to run everything on his laptop and now almost all of it is in the cloud, so Claude can work for hours even if he closes it. He only keeps things local when they really need his computer."},"w":{"es":"Al empezar la sesión, cambia Local por Cloud","en":"When you start a session, switch Local to Cloud"},"x":{"app":{"es":"Ponle modo oscuro a todas las pantallas de mi app y corre los tests. Voy a cerrar la laptop, así que déjame un resumen de lo que cambiaste.","en":"Add dark mode to all the screens in my app and run the tests. I'm about to close my laptop, so leave me a summary of what you changed."},"web":{"es":"Traduce toda mi página al inglés y revisa que no quede ningún link roto. Déjame una lista de los cambios porque los voy a ver mañana.","en":"Translate my whole site into English and check that there are no broken links. Leave me a list of the changes because I'm going to look at them tomorrow."},"cre":{"es":"Lee las transcripciones de mis últimos 20 videos y dame 15 ideas de reels con su hook. Las reviso cuando vuelva.","en":"Read the transcripts of my last 20 videos and give me 15 reel ideas with their hooks. I'll go over them when I get back."}}},
+{"t":{"es":"Usa Auto mode","en":"Use Auto mode"},"b":{"es":"Así no tienes que aprobar cada cosita, porque otro Claude decide qué comandos son seguros. Si te bloquea algo que no debía, escribe /permissions y lo permites.","en":"That way you don't have to approve every little thing, because another Claude decides which commands are safe. If it blocks something it shouldn't, type /permissions and allow it."},"w":{"es":"Selector de permisos, debajo del chat → Auto","en":"Permission selector, below the chat → Auto"},"x":{"app":{"es":"Actualiza las librerías de mi app una por una y corre los tests cada vez. Si algo se rompe, arréglalo antes de pasar a la siguiente.","en":"Update my app's libraries one by one and run the tests each time. If something breaks, fix it before you move on to the next one."},"web":{"es":"Las fotos de mi página pesan mucho. Comprímelas, ponles texto alternativo y revisa que se sigan viendo bien.","en":"The photos on my site are really heavy. Compress them, add alt text and check that they still look good."},"cre":{"es":"Haz una copia de mi carpeta de clips y ordena la copia: ponle a cada video la fecha y el tema en el nombre, y sepáralos en carpetas. No borres nada.","en":"Make a copy of my clips folder and organize the copy: put the date and topic in each video's name, and sort them into folders. Don't delete anything."}}},
+{"t":{"es":"Haz que pruebe su propio trabajo","en":"Have it test its own work"},"b":{"es":"Dale a Claude una forma de revisar lo que hizo, como un simulador si es una app o el navegador si es una página. Puedes guardar esos pasos en un skill que se llame verify.","en":"Give Claude a way to check what it did, like a simulator if it's an app or the browser if it's a website. You can save those steps in a skill called verify."},"w":{"es":"El skill va en .claude/skills/","en":"The skill goes in .claude/skills/"},"x":{"app":{"es":"Crea un skill que se llame verify. Quiero que abra mi app en el simulador, cree una cuenta de prueba, pase por las pantallas principales y arregle lo que falle.","en":"Create a skill called verify. I want it to open my app in the simulator, create a test account, go through the main screens and fix whatever fails."},"web":{"es":"Crea un skill que se llame verify. Quiero que abra mi página, le dé clic a todos los botones, llene el formulario y revise cómo se ve en el celular.","en":"Create a skill called verify. I want it to open my site, click all the buttons, fill in the form and check how it looks on a phone."},"cre":{"es":"Crea un skill que se llame verify para revisar mis guiones. Que el hook esté en los primeros 3 segundos, que dure menos de un minuto en voz alta, que los datos tengan fuente y que haya un solo llamado a la acción.","en":"Create a skill called verify to check my scripts. The hook should be in the first 3 seconds, it should take less than a minute to read out loud, the facts should have a source and there should be only one call to action."}}},
+{"t":{"es":"Pon rutinas","en":"Set up routines"},"b":{"es":"Prográmale lo que tienes que hacer una y otra vez. Las rutinas de él borran cada semana el código que ya no se usa, arreglan los tests que fallan a veces y actualizan los docs.","en":"Schedule the things you have to do over and over. Every week, his routines delete code that's no longer used, fix the tests that fail sometimes and update the docs."},"w":{"es":"Díselo en el chat: qué hacer y cada cuánto","en":"Say it in the chat: what to do and how often"},"x":{"app":{"es":"Todos los lunes, revisa los errores que tuvo mi app y arregla los 3 que más se repiten. Déjame los cambios listos para que yo los apruebe.","en":"Every Monday, check the errors my app had and fix the 3 that come up the most. Leave the changes ready for me to approve."},"web":{"es":"El primer día de cada mes, busca en mi página links rotos, cosas que carguen lento e información vieja, y dime cómo arreglarías cada una.","en":"On the first day of every month, look for broken links, slow parts and old information on my site, and tell me how you would fix each one."},"cre":{"es":"Todos los viernes, busca qué salió nuevo de IA esta semana y dame 5 ideas de reels con el hook y la fuente.","en":"Every Friday, look up what's new in AI this week and give me 5 reel ideas with the hook and the source."}}},
+{"t":{"es":"Dile la meta y no los pasos","en":"Tell it the goal and not the steps"},"b":{"es":"Háblale como si fuera alguien de tu equipo. Cuéntale qué quieres lograr, dónde está la información y cómo va a saber que terminó, y deja que Claude decida cómo hacerlo.","en":"Talk to it like it's someone on your team. Tell it what you want to get done, where the information is and how it will know it's finished, and let Claude decide how to do it."},"w":{"es":"La meta, la información y cómo sabe que terminó","en":"The goal, the information and how it knows it's done"},"x":{"app":{"es":"Mucha gente deja mi app cuando se está registrando. Averigua por qué y hazlo más fácil. Quiero que cualquiera pueda crear su cuenta en menos de 30 segundos.","en":"A lot of people leave my app while they're signing up. Find out why and make it easier. I want anyone to be able to create an account in under 30 seconds."},"web":{"es":"Quiero que más gente me escriba desde mi página. Revísala completa y mejora lo que haga falta, hasta que me puedan contactar con un clic desde cualquier sección.","en":"I want more people to message me from my site. Go through all of it and improve whatever needs it, until they can contact me with one click from any section."},"cre":{"es":"Quiero sacar contenido para toda la semana de este video largo. Necesito 3 reels, 1 carrusel y los captions, y puedes guiarte por mis posts con más guardados.","en":"I want to get a whole week of content out of this long video. I need 3 reels, 1 carousel and the captions, and you can use my most saved posts as a guide."}}},
+{"t":{"es":"Conéctale tus herramientas","en":"Connect your tools"},"b":{"es":"Si Claude ve lo mismo que tú, toma mejores decisiones. Él le conecta GitHub, Slack, Google Docs y otras. Piensa qué revisas todos los días y empieza por lo que más le hace falta a Claude.","en":"If Claude sees what you see, it makes better decisions. He connects GitHub, Slack, Google Docs and others. Think about what you check every day and start with what Claude is missing the most."},"w":{"es":"Ajustes de Claude → Conectores","en":"Claude settings → Connectors"},"x":{"app":{"es":"Revisa los issues que tengo abiertos en GitHub y dime cuáles 3 arreglarías primero y por qué.","en":"Check the issues I have open in GitHub and tell me which 3 you would fix first and why."},"web":{"es":"Los textos de mi página están en este Google Doc. Compáralos con lo que está publicado y actualiza lo que haya cambiado.","en":"The copy for my site is in this Google Doc. Compare it with what's live and update anything that changed."},"cre":{"es":"Mira mi calendario y mi Google Doc de ideas, y dime qué puedo grabar esta semana y qué día me conviene.","en":"Look at my calendar and my Google Doc of ideas, and tell me what I can film this week and which day works best."}}},
+{"t":{"es":"Escribe tus reglas","en":"Write down your rules"},"b":{"es":"Guarda tus reglas de producto, diseño y seguridad en tres archivos del proyecto, así Claude las sigue y no tiene que adivinar cómo te gustan las cosas.","en":"Keep your product, design and security rules in three files in the project, so Claude follows them and doesn't have to guess how you like things."},"w":{"es":"docs/PRODUCT.md, docs/DESIGN.md y docs/SECURITY.md","en":"docs/PRODUCT.md, docs/DESIGN.md and docs/SECURITY.md"},"x":{"app":{"es":"Hazme preguntas, una a la vez, sobre para quién es mi app, cómo quiero que se vea y qué datos tiene que proteger. Con eso crea docs/PRODUCT.md, docs/DESIGN.md y docs/SECURITY.md.","en":"Ask me questions, one at a time, about who my app is for, how I want it to look and what data it has to protect. Use that to create docs/PRODUCT.md, docs/DESIGN.md and docs/SECURITY.md."},"web":{"es":"Mira cómo está hecha mi página y guarda mis colores, mis letras y el estilo de mis botones en docs/DESIGN.md. Cuando agregues algo nuevo, síguelo para que todo combine.","en":"Look at how my site is made and save my colors, my fonts and my button style in docs/DESIGN.md. When you add something new, follow it so everything matches."},"cre":{"es":"Lee mis 10 mejores captions y crea docs/VOZ.md con mi tono, las palabras que uso y las que nunca diría. Léelo antes de escribirme cualquier cosa.","en":"Read my 10 best captions and create docs/VOICE.md with my tone, the words I use and the ones I would never say. Read it before you write anything for me."}}},
+{"t":{"es":"Pídele que revise el código","en":"Ask it to review the code"},"b":{"es":"En su equipo, Claude hace la mayor parte de las revisiones de código. Tú puedes escribir /code-review medium, o low si quieres que sea más rápido y gaste menos.","en":"On his team, Claude does most of the code reviews. You can type /code-review medium, or low if you want it to be faster and use less."},"w":{"es":"Escribe /code-review en la sesión","en":"Type /code-review in the session"},"x":{"app":{"es":"/code-review medium","en":"/code-review medium","n":{"es":"Úsalo antes de mandar tu app a la App Store o a Google Play.","en":"Use it before you send your app to the App Store or Google Play."}},"web":{"es":"/code-review medium","en":"/code-review medium","n":{"es":"Úsalo antes de publicar un cambio en tu formulario de contacto o de pagos.","en":"Use it before you publish a change to your contact or payment form."}},"cre":{"es":"/code-review low","en":"/code-review low","n":{"es":"Úsalo antes de compartir con tu audiencia una página de links o una mini app que hiciste con Claude.","en":"Use it before you share a link page or a mini app you made with Claude with your audience."}}}},
+{"t":{"es":"Ponle un número como meta","en":"Give it a number as the goal"},"b":{"es":"Pídele algo que se pueda medir, por ejemplo, que la página cargue en menos de 500 ms, y dile que siga cambiando y probando hasta que lo logre.","en":"Ask for something you can measure, for example, that the page loads in under 500 ms, and tell it to keep changing and testing until it gets there."},"w":{"es":"Funciona mejor junto con el tip 4","en":"Works best together with tip 4"},"x":{"app":{"es":"Mi app tarda mucho en abrir y quiero que abra en menos de 2 segundos. Mide cuánto tarda ahora, haz cambios y prueba hasta que lo logres. Al final muéstrame el antes y el después.","en":"My app takes too long to open and I want it to open in under 2 seconds. Measure how long it takes now, make changes and test until you get there. At the end, show me the before and after."},"web":{"es":"Quiero que mi página de inicio cargue en menos de 500 ms sin quitarle contenido. Sigue cambiando y probando hasta que lo logres.","en":"I want my home page to load in under 500 ms without taking any content out. Keep changing and testing until you get there."},"cre":{"es":"Este guion está muy largo. Déjalo en 110 palabras o menos, pero no me quites el hook ni el ejemplo. Cuenta las palabras antes de dármelo.","en":"This script is too long. Get it down to 110 words or fewer, but don't take out the hook or the example. Count the words before you give it to me."}}},
+{"t":{"es":"Pídele que te lo explique con un visual","en":"Ask it to explain it with a visual"},"b":{"es":"Si no entiendes un código o es algo muy complejo, pídele un artefacto interactivo o un video. Después le puedes hacer todas las preguntas que quieras, como si estuvieran los dos frente a una pizarra.","en":"If you don't understand some code or it's something really complex, ask for an interactive artifact or a video. Then you can ask it all the questions you want, like the two of you are at a whiteboard."},"w":{"es":"Escribe \"artefacto interactivo\" en el prompt","en":"Write \"interactive artifact\" in the prompt"},"x":{"app":{"es":"No entiendo cómo funciona el login de mi app. Hazme un artefacto interactivo que me muestre qué pasa desde que alguien toca \"Iniciar sesión\" hasta que ve su perfil, y explícamelo con palabras sencillas.","en":"I don't understand how the login in my app works. Make me an interactive artifact that shows me what happens from when someone taps \"Log in\" until they see their profile, and explain it in simple words."},"web":{"es":"Hazme un mapa interactivo de mi página que me diga qué hace cada archivo y cuál tengo que abrir si quiero cambiar un texto, un color o una foto.","en":"Make me an interactive map of my site that tells me what each file does and which one I have to open if I want to change some text, a color or a photo."},"cre":{"es":"Quiero explicar qué es un agente de IA en un reel. Hazme un artefacto interactivo que sea sencillo y que pueda grabar de la pantalla.","en":"I want to explain what an AI agent is in a reel. Make me an interactive artifact that's simple and that I can record from my screen."}}},
+{"t":{"es":"Pídele eso que crees que es demasiado difícil","en":"Ask for the thing you think is too hard"},"b":{"es":"Los modelos mejoran cada pocos meses, así que pídele cosas más grandes que antes, como el sistema completo y no solo una parte. Si no le sale, prueba otra vez en un mes o dos.","en":"The models get better every few months, so ask for bigger things than before, like the whole system and not just one part. If it can't do it, try again in a month or two."},"w":{"es":"Guarda lo que no le salió para probarlo después","en":"Save what it couldn't do so you can try it later"},"x":{"app":{"es":"Quiero que diseñes y construyas la primera versión de mi app completa, con registro, pantalla principal, pagos y notificaciones. Pregúntame solo cuando sea una decisión importante.","en":"I want you to design and build the first version of my whole app, with sign-up, a main screen, payments and notifications. Only ask me when it's an important decision."},"web":{"es":"Quiero mi tienda en línea completa, con catálogo, carrito, pagos y los correos de confirmación. Pruébala haciendo una compra de principio a fin y pregúntame solo lo importante.","en":"I want my whole online store, with a catalog, cart, payments and the confirmation emails. Test it by making a purchase from start to finish and only ask me about the important stuff."},"cre":{"es":"Hazme una herramienta que agarre un video largo, encuentre los 5 mejores momentos, los corte en vertical y les ponga subtítulos en español e inglés.","en":"Make me a tool that takes a long video, finds the 5 best moments, cuts them vertically and adds subtitles in Spanish and English."}}}
+];
+const WHO={app:{es:"Apps móviles",en:"Mobile apps"},web:{es:"Páginas web",en:"Websites"},cre:{es:"Creadores de contenido",en:"Content creators"}};
+const TL={es:{b:"Boris recomienda",x:"Ejemplo",w:"Dónde o cómo",c:"Copiar ejemplo"},en:{b:"Boris recommends",x:"Example",w:"Where or how",c:"Copy example"}};
+let who="app";
+const renderTips=()=>{
+  const l=TL[lang];
+  document.getElementById("who").innerHTML=Object.keys(WHO).map(k=>`<button type="button" id="who-${k}" data-who="${k}" aria-pressed="${k===who}">${esc(WHO[k][lang])}</button>`).join("");
+  document.getElementById("tips").innerHTML=TIPS.map((p,i)=>{const x=p.x[who];return `<li class="card tip"><div class="tiph"><span class="num">${i+1}</span><h3>${esc(p.t[lang])}</h3></div><div><b class="lab">${l.b}</b><p>${esc(p.b[lang])}</p></div><p class="where"><b>${l.w}:</b> ${esc(p.w[lang])}</p><div class="ex"><b class="lab">${l.x} · ${esc(WHO[who][lang])}</b>${x.n?`<p>${esc(x.n[lang])}</p>`:""}<p class="say">${esc(x[lang])}</p></div><button class="copy" data-tip="${i}">${l.c}</button></li>`}).join("");
+};
+document.getElementById("who").addEventListener("click",e=>{const b=e.target.closest("[data-who]");if(!b)return;who=b.dataset.who;renderTips();document.getElementById("who-"+who).focus()});
+document.getElementById("tips").addEventListener("click",e=>{const b=e.target.closest("[data-tip]");if(b)copyText(b,TIPS[b.dataset.tip].x[who][lang])});
+const SKILL={"es": "Guarda estas instrucciones como un skill en mi cuenta, tal cual. Si aquí no puedes guardar skills, síguelas ahora conmigo, empezando por el paso 1.\n\n---\nname: brand-style-guide-builder\ndescription: Crea la guía de estilo visual de una marca o de videos para redes, dejando que la persona elija con imágenes. Úsalo para \"hazme una guía de estilo\", look de marca, fuentes, colores, portadas o subtítulos.\n---\n\n# Creador de guías de estilo\n\nAyuda a una persona a definir el look de su marca **eligiendo entre imágenes**. Después escribe una guía que pueda seguir ella, quien edite sus videos o un agente de IA.\n\nNunca le pidas que describa un estilo con palabras si se lo puedes mostrar. Dibuja las opciones sobre su propia foto o un cuadro de su video.\n\n## 1. Reúne\n\nMira lo que ya te mandó antes de preguntar. Necesitas:\n\n| Qué | Si falta |\n|---|---|\n| Su look actual: captura del perfil, un cuadro de video o una guía vieja | Pide una captura |\n| De 1 a 3 inspiraciones | Pregunta qué cuentas o marcas le encantan |\n| Dónde aparece la marca: reels, carruseles, web | Dedúcelo de sus archivos y dilo |\n| Idiomas | Míralos en sus textos |\n\nPide todo lo que falte en **un solo** mensaje corto. Si todavía no tiene nada, usa una foto de relleno y sigue.\n\nLee su guía vieja, si la tiene, y los archivos que enlaza, si los puedes abrir. Eso es lo que usa \"hoy\".\n\n## 2. Estudia\n\nAnota para ti:\n\n- **Conservar:** lo que dijo que le gusta y lo que ya funciona en su look.\n- **Tomar prestado:** patrones de las inspiraciones (tipo de letra, familia de colores, composición, extras). Toma el patrón, nunca copies un diseño, logo o texto específico.\n- **Arreglar:** problemas que veas, como títulos cortados en la cuadrícula o texto difícil de leer.\n- **Ya editado:** si su foto ya tiene un filtro o preset. Si lo tiene, o no estás seguro, **no agregues otro**. Muestra la foto tal como la mandó.\n\n## 3. Dibuja las opciones\n\nHaz una imagen por pregunta, con 3 o 4 opciones de la A a la D. Las preguntas usuales para una marca de video:\n\n1. Letra del título\n2. Colores\n3. Composición de la portada\n4. Subtítulos\n5. Ambiente de la foto o el video\n\nCambia las preguntas según la marca. Para una tienda o un servicio: estilo de logo, colores, letras, diseño de posts, estilo de fotos.\n\nReglas:\n\n- Usa su foto real y un título real de su contenido.\n- Cambia **una sola cosa a la vez**. En la imagen de letras, solo cambia la letra.\n- Incluye su estilo actual como opción y ponle \"hoy\".\n- Haz opciones claramente distintas entre sí.\n- Usa letras gratis con licencia abierta, como las de Google Fonts. Revisa que tengan los acentos, la ñ y los signos de su idioma.\n- Edita solo fotos de la propia persona o que tenga derecho a usar. No cambies caras ni cuerpos.\n- En la pregunta de ambiente puedes mostrar un filtro como opción. En las demás, no.\n\nParte de la plantilla del final. Conviértela en PNG con un navegador sin ventana, si tienes uno. Si no, entrega la página HTML. **Mira cada imagen antes de mandarla** y arregla el texto encimado, cortado, sobre la cara o difícil de leer.\n\nPara portadas con el título detrás de la cabeza o tipo sticker, recorta a la persona con una herramienta que quite el fondo. Si no tienes, salta esa opción.\n\n## 4. Pregunta\n\nManda todas las imágenes en un mensaje con una tabla corta: número, pregunta y tu recomendación. Explica cómo responder:\n\n> Responde así: `1C 2A 3B`. Puedes mezclar (`3A+C`). ¿Te gustan todas mis recomendaciones? Di \"las tuyas\".\n\nLuego espera. No escribas la guía antes de que elija.\n\nCómo leer la respuesta:\n\n- **\"Me gustan todas\"** significa guardarlas todas como opciones numeradas para ir rotando.\n- **Agrega algo** (\"también una café\"): diséñalo y muéstralo en las imágenes finales.\n- **Se salta una pregunta:** usa tu recomendación y dilo.\n\n## 5. Escribe la guía\n\nVuelve a dibujar las imágenes solo con lo elegido, numerado 1, 2, 3. Después escribe `style-guide.md` con estas secciones, en tablas y líneas cortas:\n\n| Sección | Qué lleva |\n|---|---|\n| Look | Una línea |\n| En cada pieza, elige | Qué opciones numeradas usar y cómo elegir |\n| Siempre igual | Letras, ambiente, orden de idiomas, color del texto oscuro |\n| Paletas | Códigos hex con una función: principal, acento 1, acento 2 |\n| Portadas o diseños | Para qué sirve, qué debe tener, tamaños, zona segura |\n| Subtítulos | Letra, tamaño, color y posición de cada idioma |\n| Extras | Stickers, etiquetas, flechas y el límite por pieza |\n| Revisar antes de exportar | Máximo 5 preguntas de sí o no |\n| Archivos | Letras e imágenes |\n\nQue funcione sin ti:\n\n- Da valores exactos: códigos hex, tamaños en píxeles, nombre y grosor de las letras.\n- Di cómo rotar las opciones, por ejemplo \"la paleta que sigue a la del último post\".\n- Di qué hacer si un color se pierde en la foto, como poner la palabra dentro de una caja de color.\n- Para filtros o presets, escribe: \"Aplícalo una vez. Si la foto ya lo tiene, no agregues nada.\"\n- En portadas de 1080 × 1920, avisa que una cuadrícula 3:4 solo muestra más o menos de y 240 a 1680. Revisa primero el recorte actual de la plataforma, porque cambia.\n- Si hay una guía anterior, di cuál manda en cada tema.\n\n## 6. Entrega\n\n- Manda la guía, las imágenes y las letras o sus enlaces.\n- Si reemplazas una guía vieja, guarda una copia y di dónde está.\n- Muestra cómo usarla en una línea, como `Paleta 2 · Portada 1 · Subs 3`.\n- Si corrige algo, cámbialo en las imágenes y en la guía para que siempre coincidan.\n\n## Cómo hablarle\n\nUsa su idioma. Sé breve y visual: tablas, algunos emojis y nada de jerga de diseño (\"letra redondita\", no \"display sans\"). Haz máximo una ronda de preguntas antes de las primeras imágenes.\n\n## Plantilla de imagen\n\nCambia la foto, el título, las letras y las opciones. Un archivo por pregunta.\n\n```html\n\u003c!DOCTYPE html>\n\u003cmeta charset=\"utf-8\">\n\u003cstyle>\n/* Apunta a los archivos de letra descargados o usa un enlace de Google Fonts */\n@font-face{font-family:TitleA;font-weight:100 900;src:url(fonts/title-a.ttf)}\n@font-face{font-family:TitleB;font-weight:100 900;src:url(fonts/title-b.ttf)}\n*{box-sizing:border-box}\nbody{margin:0;width:960px;padding:32px 36px;background:#FBF6EE;color:#33272A;font-family:system-ui,sans-serif}\nh1{margin:0 0 20px;font-size:42px}\n.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px}\n.tile{position:relative;height:574px;border-radius:24px;overflow:hidden;background:#999}\n.tile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\n.title{position:absolute;top:30px;left:20px;right:20px;text-align:center;font-size:50px;line-height:1.05;color:#FFF7EA;text-shadow:0 2px 8px #0008}\n.subs{position:absolute;bottom:34px;left:20px;right:20px;text-align:center;font-size:28px;color:#fff;text-shadow:0 2px 6px #000a}\n.label{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:25px;font-weight:700}\n.label b{width:44px;height:44px;border-radius:12px;background:#33272A;color:#fff;display:grid;place-items:center}\n\u003c/style>\n\u003ch1>1 · Letra del título\u003c/h1>\n\u003cdiv class=\"grid\" id=\"g\">\u003c/div>\n\u003cscript>\nconst photo='photo.jpg', title='Tu título\u003cbr>real aquí';\n// En las otras preguntas, cambia aquí color, composición o subtítulos\nconst options=[\n  {name:'Redondita y divertida', css:'font-family:TitleA;font-weight:700'},\n  {name:'Elegante',      css:'font-family:TitleB'},\n  {name:'Limpia y gruesa', css:'font-family:system-ui;font-weight:800'},\n  {name:'Hoy',        css:'font-family:Impact,sans-serif'},\n];\ndocument.getElementById('g').innerHTML=options.map((o,i)=>`\u003cdiv>\n  \u003cdiv class=\"tile\">\u003cimg src=\"${photo}\" alt=\"\">\n    \u003cdiv class=\"title\" style=\"${o.css}\">${title}\u003c/div>\n    \u003cdiv class=\"subs\">un subtítulo real\u003c/div>\u003c/div>\n  \u003cdiv class=\"label\">\u003cb>${'ABCD'[i]}\u003c/b>${o.name}\u003c/div>\u003c/div>`).join('');\n\u003c/script>\n```\n\nOrden de capas para el título detrás de la cabeza: foto, título y encima el recorte de la persona, del mismo tamaño y en la misma posición.\n\nPara el look de sticker, agrega esto al recorte: `filter:drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff) drop-shadow(0 3px #fff) drop-shadow(0 -3px #fff)`.\n", "en": "Save these instructions as a skill in my account, exactly as written. If you can't save skills here, follow them with me now, starting at step 1.\n\n---\nname: brand-style-guide-builder\ndescription: Build a visual style guide for someone's brand or social videos by letting them choose from pictures. Use for \"make me a style guide\", brand look, fonts, colors, covers or subtitles.\n---\n\n# Brand style guide builder\n\nHelp a person define their brand look by **choosing from pictures**, then write a guide that they, an editor or an AI agent can follow.\n\nNever ask them to describe a style in words when you can show it. Draw the options on their own photo or video frame.\n\n## 1. Collect\n\nLook at what they already sent before you ask anything. You need:\n\n| Need | If missing |\n|---|---|\n| Their current look: profile or grid screenshot, a video frame, an old guide | Ask for one screenshot |\n| 1 to 3 inspirations | Ask what accounts or brands they love |\n| Where the brand appears: reels, carousels, website | Assume what their files show, and say so |\n| Languages | Read them from their captions |\n\nAsk for everything missing in **one** short message. If they have nothing yet, use a plain placeholder photo and go on.\n\nRead any old guide they send, and the files it links to if you can open them. Those are \"today's\" settings.\n\n## 2. Study\n\nNote for yourself:\n\n- **Keep:** what they said they like, and what already works in their current look.\n- **Borrow:** patterns in the inspirations (font mood, color family, layout, extras). Borrow the pattern, never copy a specific design, logo or wording.\n- **Fix:** problems you can see, such as titles cut off by the grid crop or text that is hard to read.\n- **Already edited:** whether their photo already has a filter or color preset. If it does, or you can't tell, **do not add another one**. Show their photo as they sent it.\n\n## 3. Draw the options\n\nMake one picture per question, with 3 or 4 options labeled A to D. Usual questions for a video brand:\n\n1. Title font\n2. Colors\n3. Cover layout\n4. Subtitles\n5. Photo or video mood\n\nSwap questions to fit the brand. For a shop or a service: logo style, colors, fonts, post layout, photo style.\n\nRules:\n\n- Use the person's real photo and a real title from their content.\n- Change **one thing at a time**. In the font picture, only the font changes.\n- Include their current style as an option and label it \"today\".\n- Make the options clearly different from each other.\n- Use fonts they can get for free with an open license, such as Google Fonts. Check that the font has the accents their language needs.\n- Only edit photos of the person themselves or ones they have the right to use. Leave faces and bodies as they are.\n- In the mood question, a filter preview is fine as an option. Leave the filter out everywhere else.\n\nStart from the template at the end. Render it to PNG with a headless browser if you have one. If not, give them the HTML page. **Look at every picture before you send it** and fix text that overlaps, is cut off, covers the face or is hard to read.\n\nFor \"title behind the head\" or sticker covers, cut the person out with a background-removal tool. If none is available, skip that option.\n\n## 4. Ask\n\nSend all the pictures in one message with a small table: number, question, your recommendation. Tell them how to answer:\n\n> Reply like `1C 2A 3B`. Mixing is fine (`3A+C`). Like all my picks? Say \"your picks\".\n\nThen wait. Do not write the guide before they choose.\n\nReading the answers:\n\n- **\"I like all of them\"** means save them all as numbered options to rotate, not that they are undecided.\n- **They add something** (\"also a brown one\"): design it and show it in the final pictures.\n- **They skip a question:** use your recommendation and say so.\n\n## 5. Write the guide\n\nRedraw the pictures with only the chosen options, numbered 1, 2, 3. Then write `style-guide.md` with these sections, using tables and short lines:\n\n| Section | What goes in |\n|---|---|\n| Look | One line |\n| For each piece, pick | Which numbered options to choose, and how to choose |\n| Always the same | Fonts, mood, language order, dark text color |\n| Palettes | Hex codes with a job for each: main, accent 1, accent 2 |\n| Covers or layouts | Best for, must have, sizes, safe area |\n| Subtitles | Font, size, color, position for each language |\n| Extras | Stickers, pills, arrows, and the limit per piece |\n| Check before export | 5 yes/no questions at most |\n| Files | Fonts and pictures |\n\nMake it usable without you:\n\n- Give exact values: hex codes, pixel sizes, font names and weights.\n- Say how to rotate the saved options, such as \"next palette after the last post\".\n- Say what to do when a color gets lost on the photo, such as putting the word inside a colored box.\n- For filters or presets, write: \"Apply once. If the photo already has it, add nothing.\"\n- For 1080 × 1920 covers, note that a 3:4 profile grid shows only about y 240 to 1680. Check the platform's current crop first, because it changes.\n- If an older guide exists, say which file wins on which topics.\n\n## 6. Deliver\n\n- Send the guide, the pictures and the font files or links.\n- If you replace an old guide, keep a copy of it and say where it is.\n- Show how to use it in one line, such as `Palette 2 · Cover 1 · Subs 3`.\n- Fix what they correct in both the pictures and the guide, so the two always match.\n\n## How to talk to them\n\nUse their language. Keep it short and visual: tables, a few emoji, no design jargon (\"bubbly font\", not \"rounded display sans\"). Ask at most one round of questions before the first pictures.\n\n## Picture template\n\nReplace the photo, title, fonts and options. One file per question.\n\n```html\n\u003c!DOCTYPE html>\n\u003cmeta charset=\"utf-8\">\n\u003cstyle>\n/* Point these at downloaded font files, or use a Google Fonts link */\n@font-face{font-family:TitleA;font-weight:100 900;src:url(fonts/title-a.ttf)}\n@font-face{font-family:TitleB;font-weight:100 900;src:url(fonts/title-b.ttf)}\n*{box-sizing:border-box}\nbody{margin:0;width:960px;padding:32px 36px;background:#FBF6EE;color:#33272A;font-family:system-ui,sans-serif}\nh1{margin:0 0 20px;font-size:42px}\n.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px}\n.tile{position:relative;height:574px;border-radius:24px;overflow:hidden;background:#999}\n.tile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\n.title{position:absolute;top:30px;left:20px;right:20px;text-align:center;font-size:50px;line-height:1.05;color:#FFF7EA;text-shadow:0 2px 8px #0008}\n.subs{position:absolute;bottom:34px;left:20px;right:20px;text-align:center;font-size:28px;color:#fff;text-shadow:0 2px 6px #000a}\n.label{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:25px;font-weight:700}\n.label b{width:44px;height:44px;border-radius:12px;background:#33272A;color:#fff;display:grid;place-items:center}\n\u003c/style>\n\u003ch1>1 · Title font\u003c/h1>\n\u003cdiv class=\"grid\" id=\"g\">\u003c/div>\n\u003cscript>\nconst photo='photo.jpg', title='Your real\u003cbr>title here';\n// For other questions, change color, layout or subs here instead of font\nconst options=[\n  {name:'Bubbly + fun', css:'font-family:TitleA;font-weight:700'},\n  {name:'Elegant',      css:'font-family:TitleB'},\n  {name:'Clean + bold', css:'font-family:system-ui;font-weight:800'},\n  {name:'Today',        css:'font-family:Impact,sans-serif'},\n];\ndocument.getElementById('g').innerHTML=options.map((o,i)=>`\u003cdiv>\n  \u003cdiv class=\"tile\">\u003cimg src=\"${photo}\" alt=\"\">\n    \u003cdiv class=\"title\" style=\"${o.css}\">${title}\u003c/div>\n    \u003cdiv class=\"subs\">a real subtitle\u003c/div>\u003c/div>\n  \u003cdiv class=\"label\">\u003cb>${'ABCD'[i]}\u003c/b>${o.name}\u003c/div>\u003c/div>`).join('');\n\u003c/script>\n```\n\nLayering for \"title behind the head\": photo, then title, then the cut-out of the person at the same size and position.\n\nFor the sticker look, add this to the cut-out: `filter:drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff) drop-shadow(0 3px #fff) drop-shadow(0 -3px #fff)`.\n"};
+document.getElementById("sk-copy").addEventListener("click",e=>copyText(e.currentTarget,SKILL[lang]));
+const STORIES=window.SKILL_STORIES||{es:"",en:""};
+document.getElementById("st-copy").addEventListener("click",e=>copyText(e.currentTarget,STORIES[lang]));
+const EDITOR=window.APP_EDITOR||{es:"",en:""};
+document.getElementById("ed-copy").addEventListener("click",e=>copyText(e.currentTarget,EDITOR[lang]));
+document.getElementById("app-copy").addEventListener("click",e=>copyText(e.currentTarget,document.getElementById("app-pre").dataset[lang]));
+const S27=window.SKILLS_2027||[];
+const render27=()=>{const es=lang==="es";document.getElementById("s27").innerHTML=S27.map((g,a)=>`<div class="lv"><div class="lvh"><h3 style="background:${g.c}">${esc(g.tag[lang])}</h3><p>${esc(g.sub[lang])}</p></div><div class="g27">${g.items.map((k,b)=>`<article class="k27"><h4>/${esc(k.n)}</h4><p>${esc(k.d[lang])}</p>${k.i?`<code>${esc(k.i)}</code>`:`<p class="kw">${esc(k.h[lang])}</p>`}${k.w?`<p class="kw">${esc(k.w[lang])}</p>`:""}<div>${k.i?`<button class="copy" type="button" data-s27="${a}-${b}" aria-label="${es?"Copiar instalación de":"Copy install for"} ${esc(k.n)}">${es?"Copiar":"Copy"}</button>`:""}<a href="https://github.com/${k.r}${k.p?"/tree/main/"+k.p:""}" target="_blank" rel="noopener" aria-label="${es?"Ver en GitHub":"See on GitHub"}: ${esc(k.n)}">${es?"Ver en GitHub":"See on GitHub"}</a></div></article>`).join("")}</div></div>`).join("")};
+const MP=window.MAPA||{sites:[],prompts:[]};
+const renderMapa=()=>{const es=lang==="es",u=k=>typeof k.u==="string"?k.u:k.u[lang],hd=(c,a,b)=>`<div class="lvh"><h3 style="background:${c}">${a}</h3><p>${b}</p></div>`;
+  document.getElementById("mapa-list").innerHTML=`<div class="lv">${hd("#BFD3B0",es?"5 páginas":"5 sites",es?"Empieza por la primera.":"Start with the first one.")}<div class="g27">${MP.sites.map(k=>`<article class="k27"><h4>${esc(k.n)}</h4><p>${esc(k.d[lang])}</p><p class="kw">${esc(k.w[lang])}</p><div><a href="${esc(u(k))}" target="_blank" rel="noopener" aria-label="${es?"Abrir":"Open"} ${esc(k.n)}">${es?"Abrir la página":"Open the site"}</a></div></article>`).join("")}</div></div><div class="lv">${hd("#F4B8CC","2 prompts",es?"Uno antes del código y otro después.":"One before the code and one after.")}<div class="g27 two">${MP.prompts.map((k,i)=>`<article class="k27"><h4>${esc(k.n[lang])}</h4><p>${esc(k.d[lang])}</p><code>${esc(k.t[lang])}</code><div><button class="copy" type="button" data-mapa="${i}" aria-label="${es?"Copiar":"Copy"} ${esc(k.n[lang])}">${es?"Copiar prompt":"Copy prompt"}</button></div></article>`).join("")}</div></div>`};
+document.getElementById("mapa-list").addEventListener("click",e=>{const b=e.target.closest("[data-mapa]");if(b)copyText(b,MP.prompts[b.dataset.mapa].t[lang])});
+document.getElementById("s27").addEventListener("click",e=>{const b=e.target.closest("[data-s27]");if(!b)return;const [x,y]=b.dataset.s27.split("-");copyText(b,S27[x].items[y].i)});
+const setLang=l=>{
+  lang=l;try{localStorage.setItem("lang",l)}catch(e){}
+  document.documentElement.lang=l;
+  document.querySelectorAll("[data-es]").forEach(el=>{el.textContent=el.dataset[l]});
+  document.getElementById("lang-es").setAttribute("aria-pressed",l==="es");
+  document.getElementById("lang-en").setAttribute("aria-pressed",l==="en");
+  q.placeholder=TX[l].ph;
+  document.getElementById("quick").innerHTML=TX[l].quick.map((x,i)=>`<button type="button" data-q="${i}" aria-pressed="false">${esc(x)}</button>`).join("");
+  document.getElementById("dm-text").placeholder=TX[l].dmph;
+  document.title=l==="es"?"Oda | Una nerd de IA":"Oda | An AI nerd";
+  render();renderTips();render27();renderMapa();document.getElementById("sk-pre").textContent=SKILL[l];document.getElementById("st-pre").textContent=STORIES[l];document.getElementById("ed-pre").textContent=EDITOR[l];
+  buildGraph();select(sel);
+};
+const copyText=async(btn,text)=>{
+  const label=btn.textContent;
+  try{await navigator.clipboard.writeText(text);btn.textContent=TX[lang].copied;btn.classList.add("ok")}
+  catch(e){btn.textContent=TX[lang].fail}
+  setTimeout(()=>{btn.textContent=label;btn.classList.remove("ok")},1800);
+};
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-copy]");
+  if(!b)return;
+  const p=P.find(x=>x.id===b.dataset.copy);
+  if(p)copyText(b,p.text[lang]);
+});
+document.getElementById("lang-es").addEventListener("click",()=>setLang("es"));
+document.getElementById("lang-en").addEventListener("click",()=>setLang("en"));
+q.addEventListener("input",render);
+const views=["prompts","skills","apps","aprende","conectores","contacto"];
+const WEBH=["paginas",...P.filter(p=>p.hash).map(p=>p.hash)];
+const route=()=>{
+  const h=location.hash.slice(1),s27=h==="skills-2027",mp=h==="mapa",v=s27?"skills":mp?"aprende":views.includes(h)?h:"prompts",to=WEBH.includes(h);
+  if(to&&q.value){q.value="";render()}
+  views.forEach(x=>{document.getElementById("v-"+x).hidden=x!==v});
+  document.querySelectorAll(".tabs a").forEach(a=>{a.toggleAttribute("aria-current",a.dataset.tab===v);if(a.dataset.tab===v){a.setAttribute("aria-current","page");const w=a.parentNode;w.scrollLeft=a.offsetLeft-w.offsetLeft-(w.clientWidth-a.offsetWidth)/2}});
+  if(to)document.getElementById("w-"+h).scrollIntoView({block:"start"});
+  if(s27)document.getElementById("s-2027").scrollIntoView({block:"start"});
+  if(mp)document.getElementById("s-mapa").scrollIntoView({block:"start"});
+};
+window.addEventListener("hashchange",route);
+window.addEventListener("load",()=>{if([...WEBH,"skills-2027","mapa"].includes(location.hash.slice(1)))route()});
+const dmText=document.getElementById("dm-text"),dmPrev=document.getElementById("dm-preview"),dmNote=document.getElementById("dm-note");
+const showPrev=()=>{const v=dmText.value.trim();dmPrev.textContent=v;dmPrev.hidden=!v};
+dmText.addEventListener("input",showPrev);
+document.getElementById("quick").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;
+  document.querySelectorAll("#quick button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  dmText.value=b.textContent+": ";dmText.focus();showPrev()});
+dmText.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();document.getElementById("dm-send").click()}});
+document.getElementById("dm-send").addEventListener("click",()=>{const v=dmText.value.trim();if(!v)return;
+  try{navigator.clipboard.writeText(v).then(()=>{dmNote.textContent=TX[lang].copiedNote},()=>{dmNote.textContent=TX[lang].noCopy})}catch(e){dmNote.textContent=TX[lang].noCopy}});
+setLang(lang);
+if(document.fonts)document.fonts.ready.then(()=>buildGraph());
+route();
+}
+</script>
+<div id="sky" aria-hidden="true"></div>
+<script>
+(()=>{const sky=document.getElementById("sky");if(!sky)return;const C=["#F7E7A1","#F4B8CC","#CDB9EE","#FFFBF5","#BFD3B0"];let h="";for(let k=0;k<34;k++){const s=10+Math.random()*14;h+=`<i style="left:${(Math.random()*100).toFixed(2)}%;top:${(Math.random()*100).toFixed(2)}%;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;background:${C[k%C.length]};--d:${(2.2+Math.random()*3).toFixed(2)}s;--w:-${(Math.random()*5).toFixed(2)}s"></i>`}sky.innerHTML=h})();
+</script>
+</body>
+</html>
